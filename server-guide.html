@@ -74,6 +74,13 @@
     display: flex; gap: 18px; flex-wrap: wrap; }
   footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--edge); }
 </style>
+<style>
+  /* Traditional Chinese: CJK system fonts after the Latin web fonts */
+  html:lang(zh-Hant) body { font-family: 'Archivo', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', system-ui, sans-serif; }
+  html:lang(zh-Hant) .masthead nav, html:lang(zh-Hant) .updated, html:lang(zh-Hant) footer, html:lang(zh-Hant) h2 .n, html:lang(zh-Hant) .langs button, html:lang(zh-Hant) .copy { font-family: 'Azeret Mono', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', ui-monospace, monospace; }
+  html:lang(zh-Hant) .summary p { font-family: 'Newsreader', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', Georgia, serif; font-style: normal; }
+  html:lang(zh-Hant) h1, html:lang(zh-Hant) h2 { letter-spacing: 0; }
+</style>
 
 <link rel="canonical" href="https://collage.nghive.app/server-guide">
 <meta property="og:url" content="https://collage.nghive.app/server-guide">
@@ -95,6 +102,10 @@
       <button type="button" data-set="fr">Français</button>
       <button type="button" data-set="de">Deutsch</button>
       <button type="button" data-set="pt">Português</button>
+      <button type="button" data-set="it">Italiano</button>
+      <button type="button" data-set="tr">Türkçe</button>
+      <button type="button" data-set="pl">Polski</button>
+      <button type="button" data-set="zh-Hant">繁體中文</button>
     </div>
   </header>
 
@@ -353,6 +364,142 @@ const T = {
     tr_2: '<strong>«O servidor respondeu, mas ainda não partilha ficheiros com o H.Collage»</strong> — o Caddy não está a funcionar ou a configuração é diferente da do passo 4. <code>sudo systemctl status caddy</code> mostra o que correu mal.',
     tr_3: '<strong>«Palavra-passe errada»</strong> — o nome ou a palavra-passe não coincidem com a configuração. A linha do passo 3 tem de ser criada com a mesma palavra-passe que escreve na app.',
   },
+  it: {
+    copy: 'Copia', copied: 'Copiato',
+    title: 'Collega il tuo server a H.Collage',
+    lead: 'La sezione privata legge i file da una cartella del tuo server tramite HTTPS, con un nome utente e una password creati apposta. L’app non usa mai il tuo accesso SSH né l’account root, che restano protetti come adesso.',
+    need_h: 'Cosa ti serve',
+    need_1: 'Un server Linux (Ubuntu o Debian) a cui accedi via SSH con i permessi sudo.',
+    need_2: 'Un nome di dominio che punti all’indirizzo IP del server. Va bene anche un sottodominio gratuito di <a href="https://www.duckdns.org/">DuckDNS</a>.',
+    need_3: 'Le porte 80 e 443 aperte, sia nel firewall del server sia presso il tuo provider di hosting.',
+    s1_h: 'Installa Caddy',
+    s1_p: 'Caddy è un piccolo server web che ottiene da solo un certificato HTTPS. Collegati al server via SSH come fai sempre e, per prima cosa, controlla che nient’altro stia usando le porte 80 e 443:',
+    s1_note: 'Se il comando stampa qualcosa, lì è già in funzione un altro server web. Fermati e risolvi prima quello: installarci sopra Caddy lo romperebbe.',
+    s1_p2: 'Se non stampa nulla, installa Caddy:',
+    s2_h: 'Scegli la cartella da condividere',
+    s2_p: 'Tutto ciò che c’è in questa cartella sarà visibile nell’app, e niente al di fuori. Creala e consenti a Caddy di leggerla:',
+    s2_note: 'Mettici i file come li copi di solito sul server. Dopo averne aggiunti di nuovi, esegui di nuovo la seconda riga.',
+    s3_h: 'Crea una password per l’app',
+    s3_p: 'Esegui questo comando e digita due volte una nuova password. Stamperà una lunga riga che inizia con <code>$2a$</code>: copiala.',
+    s3_note: 'Scegli una password nuova e lunga. Non è la tua password di root o SSH e apre solo questa cartella, in sola lettura.',
+    s4_h: 'Scrivi le impostazioni di Caddy',
+    s4_p: 'Apri il file delle impostazioni:',
+    s4_p2: 'Cancella tutto il contenuto e incolla il testo qui sotto. Nella prima riga metti il tuo dominio; al posto di <code>me</code>, il nome utente che preferisci; al posto della riga <code>$2a$…</code>, quella copiata al passaggio 3. Salva con Ctrl+O, Invio, ed esci con Ctrl+X.',
+    s5_h: 'Avvialo',
+    s5_p: 'Entro un minuto Caddy ottiene da solo un certificato HTTPS. Per verificare, apri <code>https://</code> seguito dal tuo dominio in un browser qualsiasi: dovrebbe chiederti nome utente e password e poi mostrarti i tuoi file.',
+    s6_h: 'Aggiungi il server in H.Collage',
+    s6_1: '<strong>Indirizzo:</strong> <code>https://</code> e il tuo dominio, per esempio <code>https://files.example.com</code>',
+    s6_2: '<strong>Utente:</strong> il nome utente del passaggio 4',
+    s6_3: '<strong>Password:</strong> quella del passaggio 3. L’app non la salva: la digiti ogni volta che ti colleghi.',
+    why_h: 'Perché si fa così',
+    why_p: 'Tutto passa tramite HTTPS, quindi nessuno sulla rete lungo il percorso può leggere la password o i file. L’app non riceve mai una chiave del tuo server: anche se qualcuno costringesse ad aprire la sezione privata, arriverebbe solo a questa cartella, in sola lettura, e non al server.',
+    tr_h: 'Se non si collega',
+    tr_1: '<strong>"No answer from this address"</strong> (nessuna risposta da questo indirizzo): il dominio non punta ancora al server, oppure le porte 80 e 443 sono chiuse. Controlla anche il firewall del provider.',
+    tr_2: '<strong>"The server answered, but it does not share files with H.Collage yet"</strong> (il server ha risposto, ma non condivide ancora file con H.Collage): Caddy non è in esecuzione oppure le impostazioni non corrispondono a quelle del passaggio 4. <code>sudo systemctl status caddy</code> mostra cosa è andato storto.',
+    tr_3: '<strong>"Wrong password"</strong> (password errata): il nome utente o la password non corrispondono alle impostazioni. La riga del passaggio 3 deve essere generata dalla stessa password che digiti nell’app.',
+  },
+  tr: {
+    copy: 'Kopyala', copied: 'Kopyalandı',
+    title: 'Sunucunu H.Collage’a bağla',
+    lead: 'Özel bölüm, dosyaları kendi sunucundaki bir klasörden HTTPS üzerinden, yalnızca bunun için oluşturulmuş bir kullanıcı adı ve parolayla okur. SSH girişin ve root hesabın uygulama tarafından hiçbir zaman kullanılmaz ve şu an olduğu kadar kilitli kalır.',
+    need_h: 'Neler gerekiyor',
+    need_1: 'SSH ile sudo yetkisiyle bağlanabildiğin bir Linux sunucusu (Ubuntu veya Debian).',
+    need_2: 'Sunucunun IP adresini gösteren bir alan adı. <a href="https://www.duckdns.org/">DuckDNS</a>’ten ücretsiz bir alt alan adı da olur.',
+    need_3: '80 ve 443 numaralı portların açık olması: hem sunucunun güvenlik duvarında hem de barındırma sağlayıcında.',
+    s1_h: 'Caddy’yi kur',
+    s1_p: 'Caddy, HTTPS sertifikasını kendi kendine alan küçük bir web sunucusudur. Sunucuya her zamanki gibi SSH ile bağlan ve önce 80 ve 443 numaralı portları başka bir şeyin kullanmadığından emin ol:',
+    s1_note: 'Bu komut bir şey yazdırırsa orada zaten başka bir web sunucusu çalışıyordur. Dur ve önce onu hallet: Caddy’yi üstüne kurmak onu bozar.',
+    s1_p2: 'Hiçbir şey yazdırmazsa Caddy’yi kur:',
+    s2_h: 'Paylaşılacak klasörü seç',
+    s2_p: 'Bu klasördeki her şey uygulamada görünür, dışındaki hiçbir şey görünmez. Klasörü oluştur ve Caddy’nin okumasına izin ver:',
+    s2_note: 'Dosyaları, sunucuya genelde nasıl kopyalıyorsan oraya öyle koy. Yeni dosyalar ekledikten sonra ikinci satırı yeniden çalıştır.',
+    s3_h: 'Uygulama için bir parola oluştur',
+    s3_p: 'Bunu çalıştır ve yeni bir parolayı iki kez yaz. <code>$2a$</code> ile başlayan uzun bir satır yazdırır; onu kopyala.',
+    s3_note: 'Yeni ve uzun bir parola olsun. Bu, root ya da SSH parolan değildir ve yalnızca bu klasörü salt okunur olarak açar.',
+    s4_h: 'Caddy ayarlarını yaz',
+    s4_p: 'Ayar dosyasını aç:',
+    s4_p2: 'İçindeki her şeyi sil ve aşağıdaki metni yapıştır. İlk satıra kendi alan adını yaz; <code>me</code> yerine istediğin bir kullanıcı adını, <code>$2a$…</code> satırı yerine de 3. adımda kopyaladığın satırı koy. Ctrl+O, Enter ile kaydet, Ctrl+X ile çık.',
+    s5_h: 'Başlat',
+    s5_p: 'Bir dakika içinde Caddy HTTPS sertifikasını kendisi alır. Kontrol etmek için herhangi bir tarayıcıda <code>https://</code> ve alan adını aç: önce kullanıcı adı ve parola sormalı, ardından dosyalarını göstermeli.',
+    s6_h: 'Sunucuyu H.Collage’a ekle',
+    s6_1: '<strong>Adres:</strong> <code>https://</code> ve alan adın, örneğin <code>https://files.example.com</code>',
+    s6_2: '<strong>Kullanıcı:</strong> 4. adımdaki kullanıcı adı',
+    s6_3: '<strong>Parola:</strong> 3. adımdaki parola. Uygulama bunu saklamaz; her bağlandığında yeniden yazarsın.',
+    why_h: 'Neden bu şekilde yapılıyor',
+    why_p: 'Her şey HTTPS üzerinden gider; bu yüzden aradaki ağda kimse parolayı ya da dosyaları okuyamaz. Uygulama hiçbir zaman sunucunun anahtarını almaz: biri özel bölümü zorla açtırsa bile ulaşabileceği tek şey salt okunur olan bu klasördür, sunucunun kendisi değil.',
+    tr_h: 'Bağlanmazsa',
+    tr_1: '<strong>"No answer from this address"</strong> (bu adresten yanıt yok): alan adı henüz sunucuyu göstermiyor ya da 80 ve 443 numaralı portlar kapalı. Sağlayıcının güvenlik duvarını da kontrol et.',
+    tr_2: '<strong>"The server answered, but it does not share files with H.Collage yet"</strong> (sunucu yanıt verdi ama henüz H.Collage ile dosya paylaşmıyor): Caddy çalışmıyor ya da ayarlar 4. adımdakiyle aynı değil. Neyin yanlış gittiğini <code>sudo systemctl status caddy</code> gösterir.',
+    tr_3: '<strong>"Wrong password"</strong> (yanlış parola): kullanıcı adı ya da parola ayarlardakiyle eşleşmiyor. 3. adımdaki satır, uygulamada yazdığın parolanın aynısından oluşturulmalı.',
+  },
+  pl: {
+    copy: 'Kopiuj', copied: 'Skopiowano',
+    title: 'Połącz swój serwer z H.Collage',
+    lead: 'Sekcja prywatna odczytuje pliki z folderu na twoim własnym serwerze przez HTTPS, przy użyciu nazwy użytkownika i hasła utworzonych specjalnie do tego. Aplikacja nigdy nie używa twojego logowania SSH ani konta root, które pozostają zabezpieczone tak jak teraz.',
+    need_h: 'Czego potrzebujesz',
+    need_1: 'Serwera z Linuksem (Ubuntu lub Debian), do którego łączysz się przez SSH z uprawnieniami sudo.',
+    need_2: 'Domeny wskazującej na adres IP serwera. Wystarczy darmowa subdomena z <a href="https://www.duckdns.org/">DuckDNS</a>.',
+    need_3: 'Otwartych portów 80 i 443 — w zaporze serwera i u dostawcy hostingu.',
+    s1_h: 'Zainstaluj Caddy',
+    s1_p: 'Caddy to mały serwer WWW, który sam uzyskuje certyfikat HTTPS. Połącz się z serwerem przez SSH tak jak zwykle i najpierw sprawdź, czy nic innego nie używa portów 80 i 443:',
+    s1_note: 'Jeśli polecenie coś wypisze, działa tam już inny serwer WWW. Zatrzymaj się i najpierw to rozwiąż — instalacja Caddy na nim by go zepsuła.',
+    s1_p2: 'Jeśli nic nie wypisze, zainstaluj Caddy:',
+    s2_h: 'Wybierz folder do udostępnienia',
+    s2_p: 'Wszystko w tym folderze będzie widoczne w aplikacji, a nic spoza niego. Utwórz go i pozwól Caddy go odczytywać:',
+    s2_note: 'Wrzucaj tam pliki tak, jak zwykle kopiujesz pliki na serwer. Po dodaniu nowych uruchom ponownie drugą linię.',
+    s3_h: 'Utwórz hasło dla aplikacji',
+    s3_p: 'Uruchom to polecenie i dwa razy wpisz nowe hasło. Wypisze długą linię zaczynającą się od <code>$2a$</code> — skopiuj ją.',
+    s3_note: 'Niech to będzie nowe, długie hasło. To nie jest twoje hasło root ani SSH i otwiera tylko ten jeden folder, tylko do odczytu.',
+    s4_h: 'Wpisz ustawienia Caddy',
+    s4_p: 'Otwórz plik ustawień:',
+    s4_p2: 'Usuń całą jego zawartość i wklej poniższy tekst. W pierwszej linii wpisz swoją domenę; zamiast <code>me</code> dowolną nazwę użytkownika; zamiast linii <code>$2a$…</code> tę skopiowaną w kroku 3. Zapisz przez Ctrl+O, Enter i wyjdź przez Ctrl+X.',
+    s5_h: 'Uruchom',
+    s5_p: 'W ciągu minuty Caddy sam uzyska certyfikat HTTPS. Aby to sprawdzić, otwórz w dowolnej przeglądarce <code>https://</code> i swoją domenę: powinna pojawić się prośba o nazwę użytkownika i hasło, a potem lista twoich plików.',
+    s6_h: 'Dodaj serwer w H.Collage',
+    s6_1: '<strong>Adres:</strong> <code>https://</code> i twoja domena, na przykład <code>https://files.example.com</code>',
+    s6_2: '<strong>Użytkownik:</strong> nazwa z kroku 4',
+    s6_3: '<strong>Hasło:</strong> to z kroku 3. Aplikacja go nie przechowuje — wpisujesz je przy każdym połączeniu.',
+    why_h: 'Dlaczego właśnie tak',
+    why_p: 'Wszystko idzie przez HTTPS, więc nikt w sieci po drodze nie odczyta hasła ani plików. Aplikacja nigdy nie dostaje klucza do twojego serwera: nawet gdyby ktoś wymusił otwarcie sekcji prywatnej, dotrze tylko do tego jednego folderu, tylko do odczytu — a nie do serwera.',
+    tr_h: 'Jeśli nie można się połączyć',
+    tr_1: '<strong>"No answer from this address"</strong> (brak odpowiedzi z tego adresu) — domena jeszcze nie wskazuje na serwer albo porty 80 i 443 są zamknięte. Sprawdź też zaporę u dostawcy.',
+    tr_2: '<strong>"The server answered, but it does not share files with H.Collage yet"</strong> (serwer odpowiedział, ale jeszcze nie udostępnia plików dla H.Collage) — Caddy nie działa albo ustawienia różnią się od tych z kroku 4. <code>sudo systemctl status caddy</code> pokaże, co poszło nie tak.',
+    tr_3: '<strong>"Wrong password"</strong> (nieprawidłowe hasło) — nazwa użytkownika lub hasło nie zgadzają się z ustawieniami. Linia z kroku 3 musi powstać z tego samego hasła, które wpisujesz w aplikacji.',
+  },
+  'zh-Hant': {
+    copy: '複製', copied: '已複製',
+    title: '將你的伺服器連接到 H.Collage',
+    lead: '私人區域會透過 HTTPS，從你自己伺服器上的一個資料夾讀取檔案，並使用專為此建立的使用者名稱和密碼。App 從不使用你的 SSH 登入或 root 帳號，它們會維持現在的安全狀態。',
+    need_h: '你需要準備',
+    need_1: '一台可透過 SSH 以 sudo 權限連線的 Linux 伺服器（Ubuntu 或 Debian）。',
+    need_2: '一個指向伺服器 IP 位址的網域名稱。<a href="https://www.duckdns.org/">DuckDNS</a> 的免費子網域也可以。',
+    need_3: '開放 80 和 443 連接埠：伺服器的防火牆和你的主機服務商那邊都要開放。',
+    s1_h: '安裝 Caddy',
+    s1_p: 'Caddy 是一個會自動取得 HTTPS 憑證的小型網頁伺服器。像平常一樣透過 SSH 連線到伺服器，先確認沒有其他程式正在使用 80 和 443 連接埠：',
+    s1_note: '如果這個指令輸出了任何內容，表示那裡已經有另一個網頁伺服器在執行。請先停下來處理好它：直接在上面安裝 Caddy 會讓它無法運作。',
+    s1_p2: '如果沒有任何輸出，就安裝 Caddy：',
+    s2_h: '選擇要分享的資料夾',
+    s2_p: '這個資料夾裡的所有內容都會在 App 中看得到，資料夾以外的則完全看不到。建立資料夾並允許 Caddy 讀取：',
+    s2_note: '照你平常把檔案複製到伺服器的方式，把檔案放進去。加入新檔案後，再執行一次第二行。',
+    s3_h: '為 App 建立密碼',
+    s3_p: '執行這個指令，並輸入新密碼兩次。它會輸出一長串以 <code>$2a$</code> 開頭的文字，請把它複製起來。',
+    s3_note: '請使用一組新的長密碼。這不是你的 root 或 SSH 密碼，而且只能以唯讀方式開啟這一個資料夾。',
+    s4_h: '寫入 Caddy 設定',
+    s4_p: '開啟設定檔：',
+    s4_p2: '刪除檔案裡的所有內容，貼上下方文字。第一行填入你的網域；把 <code>me</code> 換成你想要的任何使用者名稱；把 <code>$2a$…</code> 那一行換成你在步驟 3 複製的那一行。按 Ctrl+O、Enter 儲存，再按 Ctrl+X 離開。',
+    s5_h: '啟動',
+    s5_p: '一分鐘內，Caddy 就會自動取得 HTTPS 憑證。要確認的話，在任何瀏覽器中開啟 <code>https://</code> 加上你的網域：應該會先要求輸入使用者名稱和密碼，接著顯示你的檔案。',
+    s6_h: '在 H.Collage 中加入伺服器',
+    s6_1: '<strong>位址：</strong><code>https://</code> 加上你的網域，例如 <code>https://files.example.com</code>',
+    s6_2: '<strong>使用者：</strong>步驟 4 的使用者名稱',
+    s6_3: '<strong>密碼：</strong>步驟 3 的密碼。App 不會儲存它，每次連線時都要重新輸入。',
+    why_h: '為什麼要這樣做',
+    why_p: '所有資料都透過 HTTPS 傳輸，因此中間網路上的任何人都無法讀取密碼或檔案。App 從來不會拿到你伺服器的金鑰：就算有人強迫打開私人區域，能接觸到的也只有這一個唯讀資料夾，而不是伺服器。',
+    tr_h: '如果無法連線',
+    tr_1: '<strong>"No answer from this address"</strong>（這個位址沒有回應）：網域尚未指向伺服器，或 80 和 443 連接埠沒有開放。也請檢查服務商那邊的防火牆。',
+    tr_2: '<strong>"The server answered, but it does not share files with H.Collage yet"</strong>（伺服器有回應，但尚未與 H.Collage 分享檔案）：Caddy 沒有在執行，或設定與步驟 4 不同。<code>sudo systemctl status caddy</code> 會顯示哪裡出了問題。',
+    tr_3: '<strong>"Wrong password"</strong>（密碼錯誤）：使用者名稱或密碼與設定不符。步驟 3 的那一行必須由你在 App 中輸入的同一組密碼產生。',
+  },
 };
 
 const english = {};
@@ -380,7 +527,10 @@ function initial() {
   if (asked) return asked;
   try { const saved = localStorage.getItem('guide-lang'); if (saved) return saved; } catch {}
   for (const l of navigator.languages || [navigator.language || 'en']) {
-    const code = l.slice(0, 2).toLowerCase();
+    const tag = l.toLowerCase();
+    const code = tag.slice(0, 2);
+    // Chinese: only Traditional (Hong Kong, Macao, Taiwan); Simplified stays in English.
+    if (code === 'zh') { if (/^zh-(hant|hk|mo|tw)\b/.test(tag)) return 'zh-Hant'; continue; }
     if (code === 'en' || T[code]) return code;
   }
   return 'en';

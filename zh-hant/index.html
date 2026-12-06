@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="H.Collage：iPhone 與 Android 的拼貼 App，2 到 10 張照片、34 種版型，正方形、直式或橫式皆可。前 60 天免費，之後一次付費 $2.99。">
+<title>H.Collage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Azeret+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
+<style>
+  :root {
+    /* Photographic paper: neutral-cool, not cream. */
+    --sheet: #EFEEEA;
+    --card: #FFFFFF;
+    --edge: #D6D5CF;
+    --ink: #15181B;
+    --ink-soft: #5E6167;
+    --ink-faint: #8E9197;
+    /* Chinagraph pencil red — the mark a photographer makes on a proof sheet. */
+    --grease: #D33A2C;
+    --reg: #0F7C8A;
+    --shadow: rgba(21, 24, 27, 0.10);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --sheet: #121416;
+      --card: #1C1F22;
+      --edge: #2E3235;
+      --ink: #F0EFEB;
+      --ink-soft: #A9ACB1;
+      --ink-faint: #767A80;
+      --grease: #FF6B57;
+      --reg: #45C2D0;
+      --shadow: rgba(0, 0, 0, 0.5);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --sheet: #121416;
+    --card: #1C1F22;
+    --edge: #2E3235;
+    --ink: #F0EFEB;
+    --ink-soft: #A9ACB1;
+    --ink-faint: #767A80;
+    --grease: #FF6B57;
+    --reg: #45C2D0;
+    --shadow: rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--sheet);
+    color: var(--ink);
+    font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-inline: 20px;
+    padding-block: 0;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-block: 22px 0;
+  }
+
+  .wordmark {
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .wordmark span { color: var(--grease); }
+
+  .masthead { align-items: center; }
+  .masthead nav {
+    display: flex;
+    gap: 20px;
+    font-family: 'Azeret Mono', ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .masthead a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  .masthead a:hover, .masthead a:focus-visible { color: var(--ink); border-bottom-color: var(--grease); }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 48px;
+    align-items: center;
+    padding-block: 56px 64px;
+  }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 36px 44px; }
+  }
+
+  .eyebrow {
+    font-family: 'Azeret Mono', ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grease);
+    margin: 0 0 18px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 6.4vw, 66px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    margin: 0 0 22px;
+    text-wrap: balance;
+  }
+
+  h1 em {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(18px, 2.2vw, 21px);
+    line-height: 1.5;
+    font-weight: 300;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0 0 26px;
+  }
+
+  .spec {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    font-family: 'Azeret Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .spec span {
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    padding: 5px 11px;
+    color: var(--ink-soft);
+    background: var(--card);
+  }
+
+  /* hero proof frame with a grease-pencil ring */
+  .hero-proof { position: relative; }
+
+  .hero-proof .ring {
+    position: absolute;
+    inset: -16px -14px -18px -16px;
+    border: 2.5px solid var(--grease);
+    border-radius: 52% 48% 50% 52% / 49% 52% 48% 51%;
+    opacity: 0.85;
+    transform: rotate(-1.6deg);
+    pointer-events: none;
+  }
+
+  .hero-proof .ring-note {
+    position: absolute;
+    right: -6px;
+    bottom: -40px;
+    font-family: 'Azeret Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    color: var(--grease);
+    transform: rotate(-1.6deg);
+  }
+
+  /* ---------- collage frames ---------- */
+
+  .collage {
+    display: flex;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 100%;
+    background: #FFFFFF;
+    padding: 4px;
+    gap: 4px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .collage.tight { padding: 3px; gap: 3px; }
+
+  .group { flex: 1; display: flex; gap: inherit; min-width: 0; min-height: 0; }
+
+  .cell {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.055) 0 1px, transparent 1px 3px);
+    mix-blend-mode: overlay;
+  }
+
+  /* Ten stand-in photographs, built from gradients. */
+  .ph-sunset  { background: radial-gradient(circle at 52% 74%, #FFDD8A 0 11%, rgba(255,221,138,0) 12%), linear-gradient(178deg, #38205E 0%, #9A3390 44%, #FF6F45 74%, #FFC06A 100%); }
+  .ph-sea     { background: linear-gradient(176deg, #9BE5F2 0%, #2BA9CC 38%, #0B5C90 100%); }
+  .ph-citrus  { background: radial-gradient(circle at 36% 32%, #FFE785 0 22%, rgba(255,231,133,0) 23%), linear-gradient(150deg, #FFB627 0%, #F2691B 62%, #C2340C 100%); }
+  .ph-forest  { background: linear-gradient(158deg, #08352A 0%, #1C7A54 52%, #ABDB72 100%); }
+  .ph-dusk    { background: linear-gradient(200deg, #16255F 0%, #5B3CA8 48%, #E45B90 100%); }
+  .ph-sand    { background: linear-gradient(168deg, #F8DCAD 0%, #DFA059 58%, #97552A 100%); }
+  .ph-berry   { background: linear-gradient(146deg, #5E1646 0%, #C11B5C 54%, #FF7C9A 100%); }
+  .ph-mint    { background: linear-gradient(142deg, #0B4A54 0%, #14A196 48%, #A6EBCC 100%); }
+  .ph-ember   { background: linear-gradient(160deg, #390C0C 0%, #B4241C 48%, #FF8F42 100%); }
+  .ph-sky     { background: linear-gradient(180deg, #CDEBFF 0%, #64ADE8 52%, #2A6CB4 100%); }
+
+  /* ---------- section shell ---------- */
+
+  section { padding-block: 56px; border-top: 1px solid var(--edge); }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 34px;
+  }
+
+  h2 {
+    font-size: clamp(26px, 3.6vw, 36px);
+    letter-spacing: -0.025em;
+    font-weight: 800;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .sec-note {
+    font-family: 'Azeret Mono', ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.03em;
+  }
+
+  /* ---------- proof sheet ---------- */
+
+  .run { margin-bottom: 42px; }
+
+  .run-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .run-label b {
+    font-family: 'Azeret Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .run-label i {
+    flex: 1;
+    height: 1px;
+    background: var(--edge);
+  }
+
+  .sheet {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 900px) { .sheet { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } }
+  @media (max-width: 620px) { .sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } }
+
+  figure { margin: 0; }
+
+  figure .collage {
+    box-shadow: 0 1px 0 var(--edge), 0 6px 16px var(--shadow);
+    transition: transform 140ms ease;
+  }
+
+  figure:hover .collage { transform: translateY(-3px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    figure .collage { transition: none; }
+    figure:hover .collage { transform: none; }
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: 'Azeret Mono', ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-top: 7px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- steps ---------- */
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+  }
+
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; gap: 22px; } }
+
+  .step h3 {
+    font-size: 19px;
+    letter-spacing: -0.015em;
+    margin: 12px 0 7px;
+  }
+
+  .step p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+  .step-no {
+    font-family: 'Azeret Mono', ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--grease);
+    letter-spacing: 0.1em;
+  }
+
+  /* ---------- details ---------- */
+
+  .details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 40px;
+  }
+
+  @media (max-width: 760px) { .details { grid-template-columns: 1fr; } }
+
+  .detail {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 16px;
+    border-top: 1px solid var(--edge);
+    align-items: start;
+  }
+
+  .detail dt {
+    font-family: 'Azeret Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 3px;
+  }
+
+  .detail dd { margin: 0; font-size: 15px; color: var(--ink-soft); }
+  .detail dd b { color: var(--ink); font-weight: 600; }
+
+  @media (max-width: 460px) {
+    .detail { grid-template-columns: 1fr; gap: 5px; }
+  }
+
+  /* ---------- price ---------- */
+
+  .price-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  @media (max-width: 760px) { .price-row { grid-template-columns: 1fr; gap: 24px; } }
+
+  .price-card {
+    background: var(--card);
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    padding: 26px 28px;
+  }
+
+  .price-label {
+    font-family: 'Azeret Mono', ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grease);
+    margin: 0 0 10px;
+  }
+
+  .price-tag {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: clamp(38px, 5.5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin: 0 0 14px;
+  }
+
+  .price-tag span {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 17px;
+    letter-spacing: 0;
+    color: var(--ink-soft);
+  }
+
+  .price-copy { margin: 0; color: var(--ink-soft); font-size: 15px; max-width: 46ch; }
+
+  .price-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    font-family: 'Azeret Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    color: var(--ink-soft);
+  }
+
+  .price-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .price-list li::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--reg);
+    flex: none;
+  }
+
+  /* ---------- private section ---------- */
+
+  .private {
+    background: var(--card);
+    border: 1px solid var(--edge);
+    border-left: 3px solid var(--reg);
+    border-radius: 4px;
+    padding: 28px 30px;
+    max-width: 68ch;
+  }
+
+  @media (max-width: 520px) { .private { padding: 22px 20px; } }
+
+  .private h2 { font-size: clamp(22px, 3vw, 27px); margin-bottom: 14px; }
+  .private p { color: var(--ink-soft); font-size: 15.5px; margin: 0 0 13px; }
+  .private p:last-child { margin-bottom: 0; }
+  .private strong { color: var(--ink); font-weight: 600; }
+
+  .private .caveat {
+    font-size: 13.5px;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--edge);
+    padding-top: 13px;
+    margin-top: 17px;
+  }
+
+  /* ---------- store buttons ---------- */
+
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero .stores { margin-top: 26px; }
+
+  .store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 190px;
+    padding: 10px 18px;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--sheet);
+    text-decoration: none;
+    text-align: left;
+  }
+
+  .store-btn svg { flex: none; }
+  .store-btn .kv { display: flex; flex-direction: column; line-height: 1.25; }
+  .store-btn .kv .small { font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.03em; opacity: 0.8; }
+  .store-btn .kv .big { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+
+  .store-btn.disabled {
+    background: var(--card);
+    border: 1.5px dashed var(--edge);
+    color: var(--ink-soft);
+    cursor: default;
+  }
+
+  .store-btn.disabled svg { opacity: 0.6; }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    border-top: 1px solid var(--edge);
+    padding-block: 28px 44px;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-family: 'Azeret Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    letter-spacing: 0.03em;
+  }
+
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+  footer a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--edge);
+  }
+
+  footer a:hover, footer a:focus-visible { color: var(--ink); border-bottom-color: var(--grease); }
+</style>
+
+<link rel="canonical" href="https://collage.nghive.app/zh-hant/">
+<meta property="og:url" content="https://collage.nghive.app/zh-hant/">
+<meta property="og:title" content="H.Collage">
+<meta property="og:description" content="H.Collage：iPhone 與 Android 的拼貼 App，2 到 10 張照片、34 種版型，正方形、直式或橫式皆可。前 60 天免費，之後一次付費 $2.99。">
+<meta property="og:image" content="https://nghive.app/assets/header.jpg">
+<meta property="og:site_name" content="NG Hive">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "H.Collage", "operatingSystem": "iOS, Android", "applicationCategory": "PhotoApplication", "url": "https://collage.nghive.app/", "image": "https://nghive.app/assets/header.jpg", "description": "用 2 到 10 張照片製作拼貼的 App，提供真實的版型預覽。", "publisher": {"@type": "Organization", "name": "NG Hive", "url": "https://nghive.app/"}}</script>
+<link rel="alternate" hreflang="en" href="https://collage.nghive.app/">
+<link rel="alternate" hreflang="es" href="https://collage.nghive.app/es/">
+<link rel="alternate" hreflang="de" href="https://collage.nghive.app/de/">
+<link rel="alternate" hreflang="fr" href="https://collage.nghive.app/fr/">
+<link rel="alternate" hreflang="ru" href="https://collage.nghive.app/ru/">
+<link rel="alternate" hreflang="pt" href="https://collage.nghive.app/pt/">
+<link rel="alternate" hreflang="it" href="https://collage.nghive.app/it/">
+<link rel="alternate" hreflang="tr" href="https://collage.nghive.app/tr/">
+<link rel="alternate" hreflang="pl" href="https://collage.nghive.app/pl/">
+<link rel="alternate" hreflang="zh-Hant" href="https://collage.nghive.app/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://collage.nghive.app/">
+<style>
+  /* language picker */
+  .lang-pick { position: relative; flex: none; }
+  .lang-pick summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border: 1px solid var(--edge); border-radius: 999px;
+    font: 700 12px/1.2 inherit; letter-spacing: .06em; color: var(--ink);
+  }
+  .lang-pick summary::-webkit-details-marker { display: none; }
+  .lang-pick summary::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; }
+  .lang-pick summary:hover, .lang-pick[open] summary { border-color: var(--grease); }
+  .lang-pick ul {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+    margin: 0; padding: 6px; list-style: none; min-width: 150px;
+    background: var(--card); border: 1px solid var(--edge); border-radius: 4px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+  }
+  .lang-pick li { margin: 0; }
+  .lang-pick a {
+    display: block; padding: 7px 12px; border-radius: calc(4px - 4px);
+    color: var(--ink); text-decoration: none; border: 0; font-weight: 500; font-size: 14.5px; letter-spacing: 0; text-transform: none;
+  }
+  .lang-pick a:hover { background: color-mix(in srgb, var(--grease) 12%, transparent); }
+  .lang-pick a[aria-current] { color: var(--grease); font-weight: 700; }
+</style>
+<script src="../lang.js" defer></script>
+<style>
+  /* Traditional Chinese: CJK system fonts after the Latin web fonts */
+  body { font-family: 'Archivo', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', system-ui, sans-serif; }
+  .masthead nav, .eyebrow, .spec, .sec-note, .run-label b, figcaption, .step-no, .detail dt, .price-label, .price-list, .store-btn .kv .small, footer, .hero-proof .ring-note { font-family: 'Azeret Mono', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', ui-monospace, monospace; }
+  h1 em, .lead, .price-tag span { font-family: 'Newsreader', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', Georgia, serif; font-style: normal; }
+  h1, h2, .price-tag, .wordmark { letter-spacing: 0; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="wordmark">H<span>.</span>Collage</div>
+    <nav>
+      <a href="#layouts">版型</a>
+      <a href="#how">使用方式</a>
+      <a href="#details">細節</a>
+      <a href="#price">價格</a>
+    </nav>
+    <details class="lang-pick">
+      <summary aria-label="語言">中文</summary>
+      <ul>
+        <li><a href="../" lang="en" hreflang="en">English</a></li>
+        <li><a href="../es/" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li>
+        <li><a href="../pt/" lang="pt" hreflang="pt">Português</a></li>
+        <li><a href="../it/" lang="it" hreflang="it">Italiano</a></li>
+        <li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li>
+        <li><a href="../pl/" lang="pl" hreflang="pl">Polski</a></li>
+        <li><a href="./" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></li>
+      </ul>
+    </details>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">iPhone · Android · 照片拼貼</p>
+      <h1>選個數字。選好照片。<em>App 就這麼簡單。</em></h1>
+      <p class="lead">
+        輸入你想放幾張照片（兩張到十張都行），H.Collage 就會排出所有合適的版型。挑一個，選擇正方形、直式或橫式，在框內微調每張照片，然後儲存。不用帳號，沒有你永遠用不到的濾鏡，也不必先看廣告才能匯出。
+      </p>
+      <div class="spec">
+        <span>2–10 張照片</span>
+        <span>34 種版型</span>
+        <span>3 種比例</span>
+        <span>一次付費 $2.99</span>
+      </div>
+      <div class="stores">
+        <a class="store-btn" href="https://apps.apple.com/us/app/h-collage/id6815431056" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.463 2.096-1.184 2.883-.796.83-2.083 1.474-3.13 1.474-.11-1.11.464-2.223 1.183-2.94.796-.83 2.148-1.443 3.131-1.417zM20.62 17.104c-.472 1.09-.694 1.577-1.297 2.548-.842 1.35-2.03 3.036-3.501 3.05-1.303.014-1.64-.85-3.41-.84-1.77.01-2.14.855-3.443.841-1.472-.014-2.596-1.53-3.438-2.878-2.36-3.78-2.607-8.22-1.15-10.582.958-1.535 2.518-2.432 3.987-2.432 1.494 0 2.435.85 3.673.85 1.203 0 1.933-.85 3.674-.85 1.32 0 2.717.72 3.717 1.964-3.27 1.79-2.74 6.463.188 8.329z"/></svg>
+          <span class="kv"><span class="small">下載於</span><span class="big">App Store</span></span>
+        </a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=app.nghive.hcollage" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.6c-.4.4-.6.9-.6 1.5v15.8c0 .6.2 1.1.6 1.5l.2.1L13 12.4v-.2L3.8 2.5l-.2.1zM16 15.3l-3-3v-.2l3-3 3.5 2c1 .6 1 1.6 0 2.2l-3.5 2zM4.4 21.5 13.7 13l2.3 2.3-10.8 6c-.3.2-.7.3-1 .2l.2 0zM13.7 11l-9.3-9.4c.3-.1.6 0 .9.2L16 8l-2.3 3z"/></svg>
+          <span class="kv"><span class="small">立即前往</span><span class="big">Google Play</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-proof">
+      <div class="collage" aria-hidden="true">
+        <div class="group">
+          <div class="cell ph-sunset"></div>
+          <div class="cell ph-sea"></div>
+        </div>
+        <div class="group">
+          <div class="cell ph-citrus"></div>
+          <div class="cell ph-forest"></div>
+          <div class="cell ph-berry"></div>
+        </div>
+      </div>
+      <div class="ring"></div>
+      <div class="ring-note">5 張照片 · 橫列 2·3</div>
+    </div>
+  </div>
+
+  <section id="layouts">
+    <div class="sec-head">
+      <h2>App 裡的所有版型</h2>
+      <p class="sec-note">樣張 · 34 格</p>
+    </div>
+    <div id="proof"></div>
+  </section>
+
+  <section id="how">
+    <div class="sec-head">
+      <h2>點三下，拼貼完成</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-no">01</div>
+        <h3>決定張數</h3>
+        <p>開啟畫面上只有一個欄位：這張拼貼要放幾張照片。兩張到十張。</p>
+      </div>
+      <div class="step">
+        <div class="step-no">02</div>
+        <h3>依序挑選</h3>
+        <p>選了你指定的張數就會停下，並保留你點選照片的順序。</p>
+      </div>
+      <div class="step">
+        <div class="step-no">03</div>
+        <h3>選擇排列方式</h3>
+        <p>小預覽圖會列出這個張數的每種版型。點一下，拼貼就會重新排好。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="details">
+    <div class="sec-head">
+      <h2>小細節</h2>
+      <p class="sec-note">具體能做什麼</p>
+    </div>
+    <div class="details">
+      <dl class="detail">
+        <dt>構圖</dt>
+        <dd>拖移照片即可<b>在自己的框內</b>移動，用雙指撐開可放大。照片無法拖出邊緣，所以永遠不會露出空隙。</dd>
+      </dl>
+      <dl class="detail">
+        <dt>替換</dt>
+        <dd>按住任一張照片即可<b>替換</b>，或還原成最初的樣子。單純點一下不會有反應，因為這個手勢是留給拖移的。</dd>
+      </dl>
+      <dl class="detail">
+        <dt>邊框</dt>
+        <dd>一個開關就能在照片之間加上細細的白色間隔，或拿掉間隔讓邊緣直接相接。</dd>
+      </dl>
+      <dl class="detail">
+        <dt>比例</dt>
+        <dd>正方形 <b>1:1</b>、直式 <b>4:5</b> 或橫式 <b>3:2</b>，隨時都能切換，版型預覽也會跟著變成相同比例，讓你一看就知道成品的樣子。</dd>
+      </dl>
+      <dl class="detail">
+        <dt>匯出</dt>
+        <dd>直接儲存到「照片」，或透過分享表單傳出去。JPEG 格式，長邊 <b>2048 px</b>。</dd>
+      </dl>
+      <dl class="detail">
+        <dt>離線</dt>
+        <dd>製作拼貼時<b>不會把任何東西傳到任何地方</b>。沒有伺服器、不用登入、沒有分析工具，也沒有廣告。</dd>
+      </dl>
+      <dl class="detail">
+        <dt>系統需求</dt>
+        <dd>Android：在 Google Play 下載。iPhone 需 iOS 16.4 或以上版本：在 App Store 下載。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="sec-head">
+      <h2>一個價格，不是月費。</h2>
+    </div>
+    <div class="price-row">
+      <div class="price-card">
+        <p class="price-label">前 60 天免費</p>
+        <p class="price-tag">$2.99<span>之後付一次，永久使用</span></p>
+        <p class="price-copy">
+          沒有訂閱、不會自動續訂，也不用記得取消。付一次，App 就是你的，所有版型都包含在內。
+        </p>
+      </div>
+      <ul class="price-list">
+        <li>不用訂閱</li>
+        <li>沒有定期扣款</li>
+        <li>一次購買</li>
+        <li>永遠沒有廣告</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="private">
+    <div class="private">
+      <h2>還有一個私人區域</h2>
+      <p>
+        H.Collage 還多了一個房間。在輸入照片張數的同一個欄位裡，輸入你在設定時自己選定的<strong>數字代碼</strong>，就會打開一個私人區域，裡面有瀏覽器，也能存取你自己的檔案伺服器。輸入其他任何數字，就只會製作拼貼，或照常提示你輸入 2 到 10 的數字。
+      </p>
+      <p>
+        這個區域儲存的內容都<strong>以從你的代碼衍生出的金鑰加密</strong>，而代碼本身從不儲存。伺服器密碼每次都要重新輸入，不會保存在任何地方。App 一離開前景，這個區域就會自動上鎖。
+      </p>
+      <p class="caveat">
+        說得直白一點：這能防止有人拿起你的手機到處翻看。它並不是為了承受遭扣押且已解鎖之裝置的鑑識檢查而設計的；老實說，任何 App 層級的東西都做不到。
+      </p>
+    </div>
+  </section>
+
+  <section id="get">
+    <div class="sec-head">
+      <h2>取得 H.Collage</h2>
+      <p class="sec-note">Google Play 與 App Store 均有提供</p>
+    </div>
+    <div class="stores">
+      <a class="store-btn" href="https://apps.apple.com/us/app/h-collage/id6815431056" target="_blank" rel="noopener">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.463 2.096-1.184 2.883-.796.83-2.083 1.474-3.13 1.474-.11-1.11.464-2.223 1.183-2.94.796-.83 2.148-1.443 3.131-1.417zM20.62 17.104c-.472 1.09-.694 1.577-1.297 2.548-.842 1.35-2.03 3.036-3.501 3.05-1.303.014-1.64-.85-3.41-.84-1.77.01-2.14.855-3.443.841-1.472-.014-2.596-1.53-3.438-2.878-2.36-3.78-2.607-8.22-1.15-10.582.958-1.535 2.518-2.432 3.987-2.432 1.494 0 2.435.85 3.673.85 1.203 0 1.933-.85 3.674-.85 1.32 0 2.717.72 3.717 1.964-3.27 1.79-2.74 6.463.188 8.329z"/></svg>
+        <span class="kv"><span class="small">下載於</span><span class="big">App Store</span></span>
+      </a>
+      <a class="store-btn" href="https://play.google.com/store/apps/details?id=app.nghive.hcollage" target="_blank" rel="noopener">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.6c-.4.4-.6.9-.6 1.5v15.8c0 .6.2 1.1.6 1.5l.2.1L13 12.4v-.2L3.8 2.5l-.2.1zM16 15.3l-3-3v-.2l3-3 3.5 2c1 .6 1 1.6 0 2.2l-3.5 2zM4.4 21.5 13.7 13l2.3 2.3-10.8 6c-.3.2-.7.3-1 .2l.2 0zM13.7 11l-9.3-9.4c.3-.1.6 0 .9.2L16 8l-2.3 3z"/></svg>
+        <span class="kv"><span class="small">立即前往</span><span class="big">Google Play</span></span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>H.Collage：拼貼，還有一個屬於你的房間</span>
+    <nav class="footer-links">
+      <a href="privacy">隱私權政策</a>
+      <a href="terms">使用條款</a>
+      <a href="mailto:contact@nghive.app">聯絡我們</a>
+      <a href="https://nghive.app/" target="_blank" rel="noopener">由 NG Hive 製作 &#8599;</a>
+    </nav>
+  </footer>
+
+</div>
+
+<script>
+  // The real layout table from the app: for each photo count, the arrangements
+  // it offers. "r" stacks the groups as rows, "c" as columns.
+  var LAYOUTS = {
+    2:  [['r',[2]], ['r',[1,1]]],
+    3:  [['r',[1,2]], ['r',[2,1]], ['c',[1,2]], ['r',[3]]],
+    4:  [['r',[2,2]], ['r',[1,3]], ['c',[1,3]], ['r',[3,1]]],
+    5:  [['r',[2,3]], ['r',[3,2]], ['c',[2,3]], ['r',[1,4]]],
+    6:  [['r',[3,3]], ['r',[2,2,2]], ['c',[3,3]], ['r',[1,2,3]]],
+    7:  [['r',[3,4]], ['r',[2,3,2]], ['c',[3,4]], ['r',[1,3,3]]],
+    8:  [['r',[3,2,3]], ['r',[2,2,2,2]], ['r',[4,4]], ['c',[3,2,3]]],
+    9:  [['r',[3,3,3]], ['r',[2,3,4]], ['r',[4,1,4]], ['c',[2,3,4]]],
+    10: [['r',[3,4,3]], ['r',[2,3,3,2]], ['r',[5,5]], ['c',[3,4,3]]]
+  };
+
+  var FILM = ['ph-sunset','ph-sea','ph-citrus','ph-forest','ph-dusk','ph-sand','ph-berry','ph-mint','ph-ember','ph-sky'];
+
+  var host = document.getElementById('proof');
+  var frame = 0;
+  var roll = 0;
+
+  Object.keys(LAYOUTS).forEach(function (count) {
+    var run = document.createElement('div');
+    run.className = 'run';
+
+    var label = document.createElement('div');
+    label.className = 'run-label';
+    label.innerHTML = '<b>' + count + ' 張照片</b><i></i>';
+    run.appendChild(label);
+
+    var sheet = document.createElement('div');
+    sheet.className = 'sheet';
+
+    LAYOUTS[count].forEach(function (variant) {
+      var dir = variant[0];
+      var groups = variant[1];
+
+      var fig = document.createElement('figure');
+
+      var collage = document.createElement('div');
+      collage.className = 'collage tight';
+      collage.style.flexDirection = dir === 'r' ? 'column' : 'row';
+
+      groups.forEach(function (size) {
+        var group = document.createElement('div');
+        group.className = 'group';
+        group.style.flexDirection = dir === 'r' ? 'row' : 'column';
+        for (var i = 0; i < size; i++) {
+          var cell = document.createElement('div');
+          cell.className = 'cell ' + FILM[roll++ % FILM.length];
+          group.appendChild(cell);
+        }
+        collage.appendChild(group);
+      });
+
+      // Shift the palette between frames so neighbours never repeat.
+      roll += 3;
+      frame++;
+
+      var cap = document.createElement('figcaption');
+      cap.innerHTML =
+        '<span>' + (dir === 'r' ? '橫列' : '直欄') + ' ' + groups.join('·') + '</span>' +
+        '<span>' + (frame < 10 ? '0' + frame : frame) + '</span>';
+
+      fig.appendChild(collage);
+      fig.appendChild(cap);
+      sheet.appendChild(fig);
+    });
+
+    run.appendChild(sheet);
+    host.appendChild(run);
+  });
+</script>
+
+</body>
+</html>

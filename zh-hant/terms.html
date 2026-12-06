@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用條款 — H.Collage</title>
+<meta name="description" content="使用 H.Collage 時你所同意的條款。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Azeret+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<style>
+  :root {
+    --sheet: #EFEEEA; --card: #FFFFFF; --edge: #D6D5CF;
+    --ink: #15181B; --ink-soft: #5E6167; --ink-faint: #8E9197;
+    --grease: #D33A2C; --reg: #0F7C8A; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --sheet: #121416; --card: #1C1F22; --edge: #2E3235;
+      --ink: #F0EFEB; --ink-soft: #A9ACB1; --ink-faint: #767A80;
+      --grease: #FF6B57; --reg: #45C2D0; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--sheet); color: var(--ink);
+    font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 0 56px; }
+  .masthead {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; padding-block: 22px 0;
+  }
+  .wordmark { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+  .wordmark span { color: var(--grease); }
+  .masthead { align-items: center; }
+  .masthead nav { display: flex; gap: 18px; font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .masthead a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; }
+  .masthead a:hover, .masthead a:focus-visible { color: var(--ink); border-bottom-color: var(--grease); }
+  h1 { font-size: clamp(30px, 5vw, 42px); letter-spacing: -0.03em; font-weight: 800; margin: 44px 0 8px; text-wrap: balance; }
+  .updated { font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 12px; color: var(--ink-faint); letter-spacing: 0.04em; margin: 0 0 30px; }
+  h2 { font-size: 21px; letter-spacing: -0.015em; margin: 34px 0 10px; }
+  p, li { color: var(--ink-soft); }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  strong { color: var(--ink); font-weight: 600; }
+  a { color: var(--ink); }
+  .warn {
+    background: var(--card); border: 1px solid var(--edge); border-left: 3px solid var(--reg);
+    border-radius: 4px; padding: 20px 22px; margin: 18px 0 24px;
+  }
+  .warn p:last-child { margin-bottom: 0; }
+  footer { border-top: 1px solid var(--edge); margin-top: 46px; padding-top: 22px;
+    font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--ink-faint);
+    display: flex; gap: 18px; flex-wrap: wrap; }
+  footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--edge); }
+</style>
+
+<link rel="canonical" href="https://collage.nghive.app/zh-hant/terms">
+<meta property="og:url" content="https://collage.nghive.app/zh-hant/terms">
+<meta property="og:title" content="使用條款 — H.Collage">
+<meta property="og:description" content="使用 H.Collage 時你所同意的條款。">
+<meta property="og:image" content="https://nghive.app/assets/header.jpg">
+<meta property="og:site_name" content="NG Hive">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://collage.nghive.app/terms">
+<link rel="alternate" hreflang="es" href="https://collage.nghive.app/es/terms">
+<link rel="alternate" hreflang="de" href="https://collage.nghive.app/de/terms">
+<link rel="alternate" hreflang="fr" href="https://collage.nghive.app/fr/terms">
+<link rel="alternate" hreflang="ru" href="https://collage.nghive.app/ru/terms">
+<link rel="alternate" hreflang="pt" href="https://collage.nghive.app/pt/terms">
+<link rel="alternate" hreflang="it" href="https://collage.nghive.app/it/terms">
+<link rel="alternate" hreflang="tr" href="https://collage.nghive.app/tr/terms">
+<link rel="alternate" hreflang="pl" href="https://collage.nghive.app/pl/terms">
+<link rel="alternate" hreflang="zh-Hant" href="https://collage.nghive.app/zh-hant/terms">
+<link rel="alternate" hreflang="x-default" href="https://collage.nghive.app/terms">
+<style>
+  .translation-note { font-size: 13px; line-height: 1.5; opacity: .8; margin: 10px 0 0; }
+  .translation-note a { font-weight: inherit; }
+  /* language picker */
+  .lang-pick { position: relative; flex: none; }
+  .lang-pick summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border: 1px solid var(--edge); border-radius: 999px;
+    font: 700 12px/1.2 inherit; letter-spacing: .06em; color: var(--ink);
+  }
+  .lang-pick summary::-webkit-details-marker { display: none; }
+  .lang-pick summary::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; }
+  .lang-pick summary:hover, .lang-pick[open] summary { border-color: var(--grease); }
+  .lang-pick ul {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+    margin: 0; padding: 6px; list-style: none; min-width: 150px;
+    background: var(--card); border: 1px solid var(--edge); border-radius: 4px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+  }
+  .lang-pick li { margin: 0; }
+  .lang-pick a {
+    display: block; padding: 7px 12px; border-radius: calc(4px - 4px);
+    color: var(--ink); text-decoration: none; border: 0; font-weight: 500; font-size: 14.5px; letter-spacing: 0; text-transform: none;
+  }
+  .lang-pick a:hover { background: color-mix(in srgb, var(--grease) 12%, transparent); }
+  .lang-pick a[aria-current] { color: var(--grease); font-weight: 700; }
+</style>
+<script src="../lang.js" defer></script>
+<style>
+  /* Traditional Chinese: CJK system fonts after the Latin web fonts */
+  body { font-family: 'Archivo', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', system-ui, sans-serif; }
+  .masthead nav, .updated, footer, h2 .n, .langs button, .copy { font-family: 'Azeret Mono', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', ui-monospace, monospace; }
+  .summary p { font-family: 'Newsreader', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', Georgia, serif; font-style: normal; }
+  h1, h2 { letter-spacing: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <a class="wordmark" href="./">H<span>.</span>Collage</a>
+    <nav>
+      <a href="./">首頁</a>
+      <a href="privacy">隱私權政策</a>
+    </nav>
+    <details class="lang-pick">
+      <summary aria-label="語言">中文</summary>
+      <ul>
+        <li><a href="../terms" lang="en" hreflang="en">English</a></li>
+        <li><a href="../es/terms" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../de/terms" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="../fr/terms" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../ru/terms" lang="ru" hreflang="ru">Русский</a></li>
+        <li><a href="../pt/terms" lang="pt" hreflang="pt">Português</a></li>
+        <li><a href="../it/terms" lang="it" hreflang="it">Italiano</a></li>
+        <li><a href="../tr/terms" lang="tr" hreflang="tr">Türkçe</a></li>
+        <li><a href="../pl/terms" lang="pl" hreflang="pl">Polski</a></li>
+        <li><a href="terms" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></li>
+      </ul>
+    </details>
+  </header>
+
+  <h1>使用條款</h1>
+  <p class="updated">最後更新：2026 年 9 月 29 日</p>
+  <p class="translation-note">此譯本僅供參考。如與英文版本有出入，以英文版本為準。 <a href="../terms">英文版本</a></p>
+
+  <h2>1. 協議</h2>
+  <p>
+    本條款是你與 H.Collage（「本 App」）的開發者 NG Hive LLC 之間的協議。下載或使用本 App，即表示你接受本條款。如果你不接受，請勿使用本 App。
+  </p>
+
+  <h2>2. 你的授權</h2>
+  <p>
+    你獲得一項個人、非專屬、不可轉讓的授權，可在你擁有或控制的裝置上使用本 App，範圍以你取得本 App 之商店（App Store 或 Google Play）的條款所允許者為限。你不得出售、出租、再授權、反編譯本 App 或對其進行還原工程，但法律不論本條款而允許你這麼做的情況除外。
+  </p>
+
+  <h2>3. 試用與價格</h2>
+  <p>
+    自你第一次開啟本 App 起，可免費使用 <strong>60 天</strong>。之後，製作新的拼貼需要<strong>一次性購買 $2.99</strong>（或以你當地貨幣計算的等值金額）。這不是訂閱：沒有需要續訂的項目，也沒有需要取消的項目。
+  </p>
+  <p>
+    購買由你購買時所用的商店處理，即 Apple 的 App Store 或 Google Play。帳單問題與退款由該商店依其自身條款處理，而不是由我們處理。在其他裝置上回復購買項目時，需使用同一個 Apple ID 或 Google 帳戶。
+  </p>
+
+  <h2>4. 你的內容</h2>
+  <p>
+    你的照片和你製作的拼貼都屬於你。我們不對其主張任何權利，也從不會收到它們。你須自行確保你有權使用放入拼貼中的照片。
+  </p>
+
+  <h2>5. 私人區域</h2>
+  <p>
+    本 App 包含一個選用的私人區域，以你設定的數字代碼開啟，內含網頁瀏覽器，並可存取你自行設定的檔案伺服器。
+  </p>
+  <div class="warn">
+    <p>
+      <strong>它是什麼，又不是什麼。</strong>私人區域是一項方便保護隱私的功能，目的是讓隨意瀏覽的人（例如拿起你已解鎖手機的人）不會無意間看到裡面的內容。它<strong>並不</strong>保證機密性，也不是為了承受遭扣押、已解鎖或已遭入侵之裝置的鑑識檢查而設計。若資料外洩的後果嚴重，請勿把它當成唯一的保護。
+    </p>
+    <p>
+      <strong>代碼無法找回。</strong>其中的內容以從你的代碼衍生出的金鑰加密，而代碼本身從不儲存在任何地方。如果你忘了代碼，內容將永久無法讀取：你、我們、任何人都無法讀取。
+    </p>
+    <p>
+      <strong>連到哪裡由你決定。</strong>從私人區域連線的伺服器和網站都是第三方。我們不營運它們、看不到其流量，也不對其內容、安全性或可用性負責。
+    </p>
+  </div>
+
+  <h2>6. 可接受的使用</h2>
+  <p>
+    你須負責在你所在地合法使用本 App。請勿用它侵害他人權利，或儲存、存取你持有即屬違法的內容。
+  </p>
+
+  <h2>7. 不提供保證</h2>
+  <p>
+    本 App 依「現狀」及「現有可用狀態」提供，不提供任何明示或默示的保證，包括適售性、特定用途適用性及不侵權。我們不保證本 App 不會中斷、沒有錯誤，或會保存你的資料。凡是你承擔不起損失的內容，請自行保留副本。
+  </p>
+
+  <h2>8. 責任限制</h2>
+  <p>
+    在法律允許的範圍內，我們因本 App 而生的全部責任，以你為本 App 支付的金額為限。對於間接、附帶、特殊或衍生性損害，包括資料遺失、利潤損失，或儲存在本 App 中或透過本 App 存取之資訊遭揭露所造成的任何後果，我們概不負責。
+  </p>
+
+  <h2>9. App 商店</h2>
+  <p>如果你是從 Apple 的 App Store 取得本 App：</p>
+  <ul>
+    <li>本條款是你與我們之間的協議，而非與 Apple 之間的協議。Apple 不對本 App 或其內容負責。</li>
+    <li>Apple 沒有義務為本 App 提供任何維護或支援。</li>
+    <li>如果本 App 不符合任何適用的保證，你可以通知 Apple，Apple 可能會退還購買價格；在法律允許的最大範圍內，Apple 不負有其他任何保證義務。</li>
+    <li>Apple 不負責處理與本 App 有關的任何索賠，包括產品責任、不符合法律或法規要求，或消費者保護方面的索賠。</li>
+    <li>Apple 及其子公司是本條款的第三方受益人，並可對你執行本條款。</li>
+  </ul>
+  <p>
+    如果你是從 Google Play 取得本 App，你的下載和購買也適用 Google Play 服務條款。本條款是你與我們之間的協議，而非與 Google 之間的協議，Google 不對本 App 或其內容負責。
+  </p>
+
+  <h2>10. 變更與終止</h2>
+  <p>
+    我們可能會更新本條款；最新版本永遠連同日期放在此網址。變更後繼續使用本 App，即表示你接受變更。若你不再遵守本條款，你的授權即告終止；你也可以隨時刪除本 App 來終止授權。
+  </p>
+
+  <h2>11. 準據法</h2>
+  <p>
+    本條款受美國佛羅里達州法律管轄，不適用其法律衝突規則。
+  </p>
+
+  <h2>12. 聯絡我們</h2>
+  <p><a href="mailto:contact@nghive.app">contact@nghive.app</a></p>
+
+  <footer>
+    <a href="./">H.Collage</a>
+    <a href="privacy">隱私權政策</a>
+    <a href="mailto:contact@nghive.app">聯絡我們</a>
+    <a href="https://nghive.app/" target="_blank" rel="noopener">由 NG Hive 製作 &#8599;</a>
+  </footer>
+
+</div>
+</body>
+</html>

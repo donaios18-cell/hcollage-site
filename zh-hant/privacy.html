@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隱私權政策 — H.Collage</title>
+<meta name="description" content="H.Collage 如何處理你的資料：完全不收集。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Azeret+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<style>
+  :root {
+    --sheet: #EFEEEA; --card: #FFFFFF; --edge: #D6D5CF;
+    --ink: #15181B; --ink-soft: #5E6167; --ink-faint: #8E9197;
+    --grease: #D33A2C; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --sheet: #121416; --card: #1C1F22; --edge: #2E3235;
+      --ink: #F0EFEB; --ink-soft: #A9ACB1; --ink-faint: #767A80;
+      --grease: #FF6B57; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--sheet); color: var(--ink);
+    font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 0 56px; }
+  .masthead {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; padding-block: 22px 0;
+  }
+  .wordmark { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+  .wordmark span { color: var(--grease); }
+  .masthead { align-items: center; }
+  .masthead nav { display: flex; gap: 18px; font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .masthead a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; }
+  .masthead a:hover, .masthead a:focus-visible { color: var(--ink); border-bottom-color: var(--grease); }
+  h1 { font-size: clamp(30px, 5vw, 42px); letter-spacing: -0.03em; font-weight: 800; margin: 44px 0 8px; text-wrap: balance; }
+  .updated { font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 12px; color: var(--ink-faint); letter-spacing: 0.04em; margin: 0 0 30px; }
+  .summary {
+    background: var(--card); border: 1px solid var(--edge); border-left: 3px solid var(--grease);
+    border-radius: 4px; padding: 20px 22px; margin-bottom: 34px;
+  }
+  .summary p { margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.5; color: var(--ink-soft); }
+  h2 { font-size: 21px; letter-spacing: -0.015em; margin: 34px 0 10px; }
+  p, li { color: var(--ink-soft); }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  strong { color: var(--ink); font-weight: 600; }
+  a { color: var(--ink); }
+  footer { border-top: 1px solid var(--edge); margin-top: 46px; padding-top: 22px;
+    font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--ink-faint);
+    display: flex; gap: 18px; flex-wrap: wrap; }
+  footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--edge); }
+</style>
+
+<link rel="canonical" href="https://collage.nghive.app/zh-hant/privacy">
+<meta property="og:url" content="https://collage.nghive.app/zh-hant/privacy">
+<meta property="og:title" content="隱私權政策 — H.Collage">
+<meta property="og:description" content="H.Collage 如何處理你的資料：完全不收集。">
+<meta property="og:image" content="https://nghive.app/assets/header.jpg">
+<meta property="og:site_name" content="NG Hive">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://collage.nghive.app/privacy">
+<link rel="alternate" hreflang="es" href="https://collage.nghive.app/es/privacy">
+<link rel="alternate" hreflang="de" href="https://collage.nghive.app/de/privacy">
+<link rel="alternate" hreflang="fr" href="https://collage.nghive.app/fr/privacy">
+<link rel="alternate" hreflang="ru" href="https://collage.nghive.app/ru/privacy">
+<link rel="alternate" hreflang="pt" href="https://collage.nghive.app/pt/privacy">
+<link rel="alternate" hreflang="it" href="https://collage.nghive.app/it/privacy">
+<link rel="alternate" hreflang="tr" href="https://collage.nghive.app/tr/privacy">
+<link rel="alternate" hreflang="pl" href="https://collage.nghive.app/pl/privacy">
+<link rel="alternate" hreflang="zh-Hant" href="https://collage.nghive.app/zh-hant/privacy">
+<link rel="alternate" hreflang="x-default" href="https://collage.nghive.app/privacy">
+<style>
+  .translation-note { font-size: 13px; line-height: 1.5; opacity: .8; margin: 10px 0 0; }
+  .translation-note a { font-weight: inherit; }
+  /* language picker */
+  .lang-pick { position: relative; flex: none; }
+  .lang-pick summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border: 1px solid var(--edge); border-radius: 999px;
+    font: 700 12px/1.2 inherit; letter-spacing: .06em; color: var(--ink);
+  }
+  .lang-pick summary::-webkit-details-marker { display: none; }
+  .lang-pick summary::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; }
+  .lang-pick summary:hover, .lang-pick[open] summary { border-color: var(--grease); }
+  .lang-pick ul {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+    margin: 0; padding: 6px; list-style: none; min-width: 150px;
+    background: var(--card); border: 1px solid var(--edge); border-radius: 4px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+  }
+  .lang-pick li { margin: 0; }
+  .lang-pick a {
+    display: block; padding: 7px 12px; border-radius: calc(4px - 4px);
+    color: var(--ink); text-decoration: none; border: 0; font-weight: 500; font-size: 14.5px; letter-spacing: 0; text-transform: none;
+  }
+  .lang-pick a:hover { background: color-mix(in srgb, var(--grease) 12%, transparent); }
+  .lang-pick a[aria-current] { color: var(--grease); font-weight: 700; }
+</style>
+<script src="../lang.js" defer></script>
+<style>
+  /* Traditional Chinese: CJK system fonts after the Latin web fonts */
+  body { font-family: 'Archivo', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', system-ui, sans-serif; }
+  .masthead nav, .updated, footer, h2 .n, .langs button, .copy { font-family: 'Azeret Mono', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', ui-monospace, monospace; }
+  .summary p { font-family: 'Newsreader', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', Georgia, serif; font-style: normal; }
+  h1, h2 { letter-spacing: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <a class="wordmark" href="./">H<span>.</span>Collage</a>
+    <nav>
+      <a href="./">首頁</a>
+      <a href="terms">使用條款</a>
+    </nav>
+    <details class="lang-pick">
+      <summary aria-label="語言">中文</summary>
+      <ul>
+        <li><a href="../privacy" lang="en" hreflang="en">English</a></li>
+        <li><a href="../es/privacy" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../de/privacy" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="../fr/privacy" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../ru/privacy" lang="ru" hreflang="ru">Русский</a></li>
+        <li><a href="../pt/privacy" lang="pt" hreflang="pt">Português</a></li>
+        <li><a href="../it/privacy" lang="it" hreflang="it">Italiano</a></li>
+        <li><a href="../tr/privacy" lang="tr" hreflang="tr">Türkçe</a></li>
+        <li><a href="../pl/privacy" lang="pl" hreflang="pl">Polski</a></li>
+        <li><a href="privacy" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></li>
+      </ul>
+    </details>
+  </header>
+
+  <h1>隱私權政策</h1>
+  <p class="updated">最後更新：2026 年 11 月 30 日</p>
+  <p class="translation-note">此譯本僅供參考。如與英文版本有出入，以英文版本為準。 <a href="../privacy">英文版本</a></p>
+
+  <div class="summary">
+    <p>H.Collage 不會收集任何關於你的資料。沒有帳號、沒有分析、沒有廣告，也沒有任何 App 需要連線的我方伺服器。你的照片留在你的手機裡。</p>
+  </div>
+
+  <h2>本政策的提供者</h2>
+  <p>
+    H.Collage 由 NG Hive LLC 開發。對本政策有任何疑問，請寄信至 <a href="mailto:contact@nghive.app">contact@nghive.app</a>。
+  </p>
+
+  <h2>App 在你的裝置上保存的內容</h2>
+  <ul>
+    <li>你為拼貼挑選的照片，只在編輯期間保留。</li>
+    <li>你匯出的拼貼，依你的要求儲存到照片圖庫（iPhone 上的「照片」，Android 上的相簿）。</li>
+    <li>你第一次開啟 App 的日期，以及你是否已購買，用來計算 60 天試用期。</li>
+    <li>如果你設定了私人區域：其中的內容，以從你選定的代碼衍生出的金鑰加密。該代碼從不儲存。</li>
+  </ul>
+  <p>以上一切只存在你的裝置上。刪除 App 就會一併刪除。</p>
+
+  <h2>哪些資料會離開你的裝置</h2>
+  <p>
+    製作拼貼時<strong>不會把任何東西傳到任何地方</strong>。App 沒有後端，也不會上傳你的照片。
+  </p>
+  <p>
+    在私人區域中，確實有兩項功能會使用網路，而且都只連到你指定的地方：向你輸入位址的檔案伺服器發出的請求，以及你在內建瀏覽器中開啟的網頁。這些會直接到達那些伺服器和網站的營運者，並受其各自的隱私權政策約束。<strong>它們不會經過我們，我們也從來看不到。</strong>伺服器密碼每次都要重新輸入，不會儲存。
+  </p>
+
+  <h2>分析、廣告與追蹤</h2>
+  <p>
+    完全沒有。App 不含任何分析 SDK、廣告 SDK 或追蹤識別碼，也不會跨其他 App 或網站追蹤你。
+  </p>
+
+  <h2>你的購買</h2>
+  <p>
+    一次性購買由你取得 App 的商店處理（iPhone 為 Apple 的 App Store，Android 為 Google Play），而不是由我們處理。你的付款資料由商店處理，我們從不會收到。商店提供給開發者的銷售報告不包含你的姓名、電子郵件地址或付款資料。
+  </p>
+
+  <h2>App 要求的權限</h2>
+  <p>
+    取用你的照片圖庫，只用於讓你為拼貼挑選照片，以及把完成的拼貼存回圖庫。App 不會在背景讀取你的圖庫，也不會要求取用位置、聯絡人、麥克風或相機。
+  </p>
+
+  <h2>兒童</h2>
+  <p>
+    H.Collage 並非以未滿 13 歲的兒童為對象，也不會在知情的情況下收集他們的資料。由於 App 不會向任何人收集資料，這關乎的是目標使用者，而非資料處理。
+  </p>
+
+  <h2>如果你寫信給我們</h2>
+  <p>
+    你寄給我們的電子郵件只包含你選擇寫進去的內容，我們只會在回覆你所需的期間內保存。我們不會把你加入任何郵寄名單。
+  </p>
+
+  <h2>本網站</h2>
+  <p>本政策的其餘部分是關於 App，本節則是關於網站本身。本網站由 Cloudflare 託管。為了傳送頁面，Cloudflare 會收到訪客的 IP 位址以及瀏覽器通常會傳送的資訊，任何網站主機都是如此。</p>
+  <p>Cloudflare 也會在頁面中加入其造訪統計指令碼 Cloudflare Web Analytics。 這個指令碼會傳送給 Cloudflare 的內容有：頁面的網址與訪客來源頁面的網址（兩者都不含「?」或「#」之後的內容）、頁面載入與回應速度的測量數據，以及瀏覽器和作業系統的版本。Cloudflare 會向我們顯示造訪次數與頁面速度的統計，包括依國家或地區、瀏覽器及裝置類型區分的統計。根據 Cloudflare 的說法，這個指令碼不會在瀏覽器中儲存任何內容，也不會讀取 Cookie 或其他已儲存的資料；隨測量數據一起傳來的 IP 位址會被捨棄，不會儲存在此服務的資料庫或記錄中。Cloudflare 表示會保留完整的測量數據 7 天，之後保留其中約 10% 用於長期統計；我們可以查看最近六個月的資料。網站沒有這個指令碼也能正常運作，因此內容阻擋器可以將其封鎖。</p>
+  <p>網站本身會在瀏覽器中記住手動選擇的語言。網站字型來自 Google Fonts，因此瀏覽器也會連線到 Google，而 Google 會收到 IP 位址。如果曾在這個瀏覽器中玩過 NG Hive 的遊戲，瀏覽器也會把遊戲的個人檔案 Cookie 傳送給本網站；本網站不會使用它（請參閱<a href="https://nghive.app/games-privacy?lang=zh-Hant">遊戲隱私權政策</a>）。</p>
+  <p>更多資訊：<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隱私權政策</a>及<a href="https://developers.google.com/fonts/faq/privacy">Google Fonts 與隱私權</a>。</p>
+
+  <h2>變更</h2>
+  <p>
+    如果本政策有所變更，新版本會連同新日期顯示在此頁面。重大變更也會在 App 的版本說明中註明。
+  </p>
+
+  <h2>準據法</h2>
+  <p>本政策受美國佛羅里達州法律管轄。</p>
+
+  <footer>
+    <a href="./">H.Collage</a>
+    <a href="terms">使用條款</a>
+    <a href="mailto:contact@nghive.app">聯絡我們</a>
+    <a href="https://nghive.app/" target="_blank" rel="noopener">由 NG Hive 製作 &#8599;</a>
+  </footer>
+
+</div>
+</body>
+</html>

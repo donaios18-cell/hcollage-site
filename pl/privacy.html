@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polityka prywatności — H.Collage</title>
+<meta name="description" content="Jak H.Collage obchodzi się z twoimi danymi: nie zbiera żadnych.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Azeret+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<style>
+  :root {
+    --sheet: #EFEEEA; --card: #FFFFFF; --edge: #D6D5CF;
+    --ink: #15181B; --ink-soft: #5E6167; --ink-faint: #8E9197;
+    --grease: #D33A2C; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --sheet: #121416; --card: #1C1F22; --edge: #2E3235;
+      --ink: #F0EFEB; --ink-soft: #A9ACB1; --ink-faint: #767A80;
+      --grease: #FF6B57; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--sheet); color: var(--ink);
+    font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 0 56px; }
+  .masthead {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; padding-block: 22px 0;
+  }
+  .wordmark { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+  .wordmark span { color: var(--grease); }
+  .masthead { align-items: center; }
+  .masthead nav { display: flex; gap: 18px; font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .masthead a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; }
+  .masthead a:hover, .masthead a:focus-visible { color: var(--ink); border-bottom-color: var(--grease); }
+  h1 { font-size: clamp(30px, 5vw, 42px); letter-spacing: -0.03em; font-weight: 800; margin: 44px 0 8px; text-wrap: balance; }
+  .updated { font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 12px; color: var(--ink-faint); letter-spacing: 0.04em; margin: 0 0 30px; }
+  .summary {
+    background: var(--card); border: 1px solid var(--edge); border-left: 3px solid var(--grease);
+    border-radius: 4px; padding: 20px 22px; margin-bottom: 34px;
+  }
+  .summary p { margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.5; color: var(--ink-soft); }
+  h2 { font-size: 21px; letter-spacing: -0.015em; margin: 34px 0 10px; }
+  p, li { color: var(--ink-soft); }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  strong { color: var(--ink); font-weight: 600; }
+  a { color: var(--ink); }
+  footer { border-top: 1px solid var(--edge); margin-top: 46px; padding-top: 22px;
+    font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--ink-faint);
+    display: flex; gap: 18px; flex-wrap: wrap; }
+  footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--edge); }
+</style>
+
+<link rel="canonical" href="https://collage.nghive.app/pl/privacy">
+<meta property="og:url" content="https://collage.nghive.app/pl/privacy">
+<meta property="og:title" content="Polityka prywatności — H.Collage">
+<meta property="og:description" content="Jak H.Collage obchodzi się z twoimi danymi: nie zbiera żadnych.">
+<meta property="og:image" content="https://nghive.app/assets/header.jpg">
+<meta property="og:site_name" content="NG Hive">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://collage.nghive.app/privacy">
+<link rel="alternate" hreflang="es" href="https://collage.nghive.app/es/privacy">
+<link rel="alternate" hreflang="de" href="https://collage.nghive.app/de/privacy">
+<link rel="alternate" hreflang="fr" href="https://collage.nghive.app/fr/privacy">
+<link rel="alternate" hreflang="ru" href="https://collage.nghive.app/ru/privacy">
+<link rel="alternate" hreflang="pt" href="https://collage.nghive.app/pt/privacy">
+<link rel="alternate" hreflang="it" href="https://collage.nghive.app/it/privacy">
+<link rel="alternate" hreflang="tr" href="https://collage.nghive.app/tr/privacy">
+<link rel="alternate" hreflang="pl" href="https://collage.nghive.app/pl/privacy">
+<link rel="alternate" hreflang="zh-Hant" href="https://collage.nghive.app/zh-hant/privacy">
+<link rel="alternate" hreflang="x-default" href="https://collage.nghive.app/privacy">
+<style>
+  .translation-note { font-size: 13px; line-height: 1.5; opacity: .8; margin: 10px 0 0; }
+  .translation-note a { font-weight: inherit; }
+  /* language picker */
+  .lang-pick { position: relative; flex: none; }
+  .lang-pick summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border: 1px solid var(--edge); border-radius: 999px;
+    font: 700 12px/1.2 inherit; letter-spacing: .06em; color: var(--ink);
+  }
+  .lang-pick summary::-webkit-details-marker { display: none; }
+  .lang-pick summary::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; }
+  .lang-pick summary:hover, .lang-pick[open] summary { border-color: var(--grease); }
+  .lang-pick ul {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+    margin: 0; padding: 6px; list-style: none; min-width: 150px;
+    background: var(--card); border: 1px solid var(--edge); border-radius: 4px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+  }
+  .lang-pick li { margin: 0; }
+  .lang-pick a {
+    display: block; padding: 7px 12px; border-radius: calc(4px - 4px);
+    color: var(--ink); text-decoration: none; border: 0; font-weight: 500; font-size: 14.5px; letter-spacing: 0; text-transform: none;
+  }
+  .lang-pick a:hover { background: color-mix(in srgb, var(--grease) 12%, transparent); }
+  .lang-pick a[aria-current] { color: var(--grease); font-weight: 700; }
+</style>
+<script src="../lang.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <a class="wordmark" href="./">H<span>.</span>Collage</a>
+    <nav>
+      <a href="./">Strona główna</a>
+      <a href="terms">Warunki korzystania</a>
+    </nav>
+    <details class="lang-pick">
+      <summary aria-label="Język">PL</summary>
+      <ul>
+        <li><a href="../privacy" lang="en" hreflang="en">English</a></li>
+        <li><a href="../es/privacy" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../de/privacy" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="../fr/privacy" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../ru/privacy" lang="ru" hreflang="ru">Русский</a></li>
+        <li><a href="../pt/privacy" lang="pt" hreflang="pt">Português</a></li>
+        <li><a href="../it/privacy" lang="it" hreflang="it">Italiano</a></li>
+        <li><a href="../tr/privacy" lang="tr" hreflang="tr">Türkçe</a></li>
+        <li><a href="privacy" lang="pl" hreflang="pl" aria-current="page">Polski</a></li>
+        <li><a href="../zh-hant/privacy" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+      </ul>
+    </details>
+  </header>
+
+  <h1>Polityka prywatności</h1>
+  <p class="updated">Ostatnia aktualizacja: 30 listopada 2026</p>
+  <p class="translation-note">To tłumaczenie dla wygody. Jeśli różni się od wersji angielskiej, rozstrzyga wersja angielska. <a href="../privacy">Wersja angielska</a></p>
+
+  <div class="summary">
+    <p>H.Collage nie zbiera o tobie niczego. Nie ma konta, analityki, reklam ani naszego serwera, z którym aplikacja miałaby się łączyć. Twoje zdjęcia zostają w telefonie.</p>
+  </div>
+
+  <h2>Od kogo jest ta polityka</h2>
+  <p>
+    H.Collage tworzy NG Hive LLC. Pytania dotyczące tej polityki kieruj na adres <a href="mailto:contact@nghive.app">contact@nghive.app</a>.
+  </p>
+
+  <h2>Co aplikacja przechowuje na twoim urządzeniu</h2>
+  <ul>
+    <li>Zdjęcia wybrane do kolażu — tylko na czas edycji.</li>
+    <li>Wyeksportowany kolaż — zapisany na twoje polecenie w bibliotece zdjęć (w aplikacji Zdjęcia na iPhonie, w galerii na Androidzie).</li>
+    <li>Datę pierwszego otwarcia aplikacji i informację, czy została kupiona, żeby można było odliczać 60-dniowy okres próbny.</li>
+    <li>Jeśli skonfigurujesz sekcję prywatną: jej zawartość, zaszyfrowaną kluczem wyprowadzonym z wybranego przez ciebie kodu. Ten kod nigdy nie jest przechowywany.</li>
+  </ul>
+  <p>Wszystko to znajduje się wyłącznie na twoim urządzeniu. Usunięcie aplikacji usuwa także te dane.</p>
+
+  <h2>Co opuszcza twoje urządzenie</h2>
+  <p>
+    Tworzenie kolażu <strong>niczego nigdzie nie wysyła</strong>. Aplikacja nie ma backendu i nie przesyła twoich zdjęć.
+  </p>
+  <p>
+    W sekcji prywatnej dwie rzeczy rzeczywiście korzystają z sieci i obie trafiają tam, gdzie je skierujesz: żądania do serwera plików, którego adres wpiszesz, oraz strony otwierane we wbudowanej przeglądarce. Docierają one bezpośrednio do operatorów tych serwerów i witryn, na zasadach ich własnych polityk prywatności. <strong>Nie przechodzą przez nas i nigdy ich nie widzimy.</strong> Hasła do serwerów wpisuje się za każdym razem i nie są przechowywane.
+  </p>
+
+  <h2>Analityka, reklamy i śledzenie</h2>
+  <p>
+    Nie ma ich. Aplikacja nie zawiera SDK analitycznego, SDK reklamowego ani identyfikatorów śledzących i nie śledzi cię w innych aplikacjach ani witrynach.
+  </p>
+
+  <h2>Twój zakup</h2>
+  <p>
+    Jednorazowy zakup obsługuje sklep, z którego masz aplikację — App Store firmy Apple na iPhonie, Google Play na Androidzie — a nie my. Sklep przetwarza twoje dane płatnicze; my nigdy ich nie otrzymujemy. Raporty sprzedaży, które sklepy udostępniają deweloperom, nie zawierają twojego imienia i nazwiska, adresu e-mail ani danych płatniczych.
+  </p>
+
+  <h2>Uprawnienia, o które prosi aplikacja</h2>
+  <p>
+    Dostęp do biblioteki zdjęć, używany wyłącznie po to, żeby można było wybrać zdjęcia do kolażu i zapisać w niej gotowy kolaż. Aplikacja nie odczytuje biblioteki w tle i nie prosi o dostęp do lokalizacji, kontaktów, mikrofonu ani aparatu.
+  </p>
+
+  <h2>Dzieci</h2>
+  <p>
+    H.Collage nie jest skierowana do dzieci poniżej 13. roku życia i świadomie nie zbiera od nich informacji. Ponieważ aplikacja nie zbiera informacji od nikogo, chodzi tu o docelową grupę odbiorców, a nie o przetwarzanie danych.
+  </p>
+
+  <h2>Jeśli do nas napiszesz</h2>
+  <p>
+    E-mail, który do nas wyślesz, zawiera to, co zdecydujesz się w nim umieścić, a przechowujemy go tylko tak długo, jak to potrzebne, żeby ci odpowiedzieć. Nie dodajemy cię do żadnej listy mailingowej.
+  </p>
+
+  <h2>Ta strona internetowa</h2>
+  <p>Pozostała część tej polityki dotyczy aplikacji. Ta sekcja dotyczy samej strony internetowej. Strona jest hostowana przez Cloudflare. Aby dostarczyć stronę, Cloudflare otrzymuje adres IP odwiedzającego i zwykłe informacje, które wysyła przeglądarka, jak w przypadku każdego hostingu.</p>
+  <p>Cloudflare dodaje też do stron własny skrypt statystyk odwiedzin, Cloudflare Web Analytics. Skrypt wysyła do Cloudflare adres strony i adres strony, z której przyszedł odwiedzający (w obu przypadkach bez wszystkiego, co następuje po „?” lub „#”); pomiary tego, jak szybko strona się ładowała i reagowała; oraz wersje przeglądarki i systemu operacyjnego. Cloudflare pokazuje nam statystyki odwiedzin i szybkości stron, także według kraju, przeglądarki i rodzaju urządzenia. Według Cloudflare skrypt niczego nie zapisuje w przeglądarce ani nie odczytuje plików cookie czy innych zapisanych danych, a adres IP, który przychodzi razem z pomiarami, jest odrzucany i nie jest zapisywany w bazach danych ani logach tej usługi. Cloudflare podaje, że przechowuje pełne pomiary przez 7 dni, a potem około 10% z nich na potrzeby statystyk długoterminowych; my widzimy ostatnie sześć miesięcy. Strona działa także bez tego skryptu, więc bloker treści może go zablokować.</p>
+  <p>Sama strona zapamiętuje w przeglądarce język wybrany ręcznie. Jej czcionki pochodzą z Google Fonts, więc przeglądarka łączy się też z Google, które otrzymuje adres IP. Jeśli w tej przeglądarce grano w gry NG Hive, wysyła ona tej stronie także plik cookie profilu gier; strona z niego nie korzysta (zob. <a href="https://nghive.app/games-privacy?lang=pl">politykę prywatności naszych gier</a>).</p>
+  <p>Więcej: <a href="https://www.cloudflare.com/privacypolicy/">polityka prywatności Cloudflare</a> i <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts a prywatność</a>.</p>
+
+  <h2>Zmiany</h2>
+  <p>
+    Jeśli ta polityka się zmieni, nowa wersja pojawi się na tej stronie z nową datą. Istotne zmiany zostaną też odnotowane w informacjach o wersji aplikacji.
+  </p>
+
+  <h2>Prawo właściwe</h2>
+  <p>Niniejsza polityka podlega prawu stanu Floryda w Stanach Zjednoczonych.</p>
+
+  <footer>
+    <a href="./">H.Collage</a>
+    <a href="terms">Warunki korzystania</a>
+    <a href="mailto:contact@nghive.app">Kontakt</a>
+    <a href="https://nghive.app/" target="_blank" rel="noopener">Stworzone przez NG Hive &#8599;</a>
+  </footer>
+
+</div>
+</body>
+</html>

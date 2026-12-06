@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kullanım Koşulları — H.Collage</title>
+<meta name="description" content="H.Collage’ı kullanırken kabul ettiğin koşullar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Azeret+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<style>
+  :root {
+    --sheet: #EFEEEA; --card: #FFFFFF; --edge: #D6D5CF;
+    --ink: #15181B; --ink-soft: #5E6167; --ink-faint: #8E9197;
+    --grease: #D33A2C; --reg: #0F7C8A; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --sheet: #121416; --card: #1C1F22; --edge: #2E3235;
+      --ink: #F0EFEB; --ink-soft: #A9ACB1; --ink-faint: #767A80;
+      --grease: #FF6B57; --reg: #45C2D0; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--sheet); color: var(--ink);
+    font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 0 56px; }
+  .masthead {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; padding-block: 22px 0;
+  }
+  .wordmark { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+  .wordmark span { color: var(--grease); }
+  .masthead { align-items: center; }
+  .masthead nav { display: flex; gap: 18px; font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .masthead a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; }
+  .masthead a:hover, .masthead a:focus-visible { color: var(--ink); border-bottom-color: var(--grease); }
+  h1 { font-size: clamp(30px, 5vw, 42px); letter-spacing: -0.03em; font-weight: 800; margin: 44px 0 8px; text-wrap: balance; }
+  .updated { font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 12px; color: var(--ink-faint); letter-spacing: 0.04em; margin: 0 0 30px; }
+  h2 { font-size: 21px; letter-spacing: -0.015em; margin: 34px 0 10px; }
+  p, li { color: var(--ink-soft); }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  strong { color: var(--ink); font-weight: 600; }
+  a { color: var(--ink); }
+  .warn {
+    background: var(--card); border: 1px solid var(--edge); border-left: 3px solid var(--reg);
+    border-radius: 4px; padding: 20px 22px; margin: 18px 0 24px;
+  }
+  .warn p:last-child { margin-bottom: 0; }
+  footer { border-top: 1px solid var(--edge); margin-top: 46px; padding-top: 22px;
+    font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--ink-faint);
+    display: flex; gap: 18px; flex-wrap: wrap; }
+  footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--edge); }
+</style>
+
+<link rel="canonical" href="https://collage.nghive.app/tr/terms">
+<meta property="og:url" content="https://collage.nghive.app/tr/terms">
+<meta property="og:title" content="Kullanım Koşulları — H.Collage">
+<meta property="og:description" content="H.Collage’ı kullanırken kabul ettiğin koşullar.">
+<meta property="og:image" content="https://nghive.app/assets/header.jpg">
+<meta property="og:site_name" content="NG Hive">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://collage.nghive.app/terms">
+<link rel="alternate" hreflang="es" href="https://collage.nghive.app/es/terms">
+<link rel="alternate" hreflang="de" href="https://collage.nghive.app/de/terms">
+<link rel="alternate" hreflang="fr" href="https://collage.nghive.app/fr/terms">
+<link rel="alternate" hreflang="ru" href="https://collage.nghive.app/ru/terms">
+<link rel="alternate" hreflang="pt" href="https://collage.nghive.app/pt/terms">
+<link rel="alternate" hreflang="it" href="https://collage.nghive.app/it/terms">
+<link rel="alternate" hreflang="tr" href="https://collage.nghive.app/tr/terms">
+<link rel="alternate" hreflang="pl" href="https://collage.nghive.app/pl/terms">
+<link rel="alternate" hreflang="zh-Hant" href="https://collage.nghive.app/zh-hant/terms">
+<link rel="alternate" hreflang="x-default" href="https://collage.nghive.app/terms">
+<style>
+  .translation-note { font-size: 13px; line-height: 1.5; opacity: .8; margin: 10px 0 0; }
+  .translation-note a { font-weight: inherit; }
+  /* language picker */
+  .lang-pick { position: relative; flex: none; }
+  .lang-pick summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border: 1px solid var(--edge); border-radius: 999px;
+    font: 700 12px/1.2 inherit; letter-spacing: .06em; color: var(--ink);
+  }
+  .lang-pick summary::-webkit-details-marker { display: none; }
+  .lang-pick summary::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; }
+  .lang-pick summary:hover, .lang-pick[open] summary { border-color: var(--grease); }
+  .lang-pick ul {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+    margin: 0; padding: 6px; list-style: none; min-width: 150px;
+    background: var(--card); border: 1px solid var(--edge); border-radius: 4px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+  }
+  .lang-pick li { margin: 0; }
+  .lang-pick a {
+    display: block; padding: 7px 12px; border-radius: calc(4px - 4px);
+    color: var(--ink); text-decoration: none; border: 0; font-weight: 500; font-size: 14.5px; letter-spacing: 0; text-transform: none;
+  }
+  .lang-pick a:hover { background: color-mix(in srgb, var(--grease) 12%, transparent); }
+  .lang-pick a[aria-current] { color: var(--grease); font-weight: 700; }
+</style>
+<script src="../lang.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <a class="wordmark" href="./">H<span>.</span>Collage</a>
+    <nav>
+      <a href="./">Ana sayfa</a>
+      <a href="privacy">Gizlilik Politikası</a>
+    </nav>
+    <details class="lang-pick">
+      <summary aria-label="Dil">TR</summary>
+      <ul>
+        <li><a href="../terms" lang="en" hreflang="en">English</a></li>
+        <li><a href="../es/terms" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../de/terms" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="../fr/terms" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../ru/terms" lang="ru" hreflang="ru">Русский</a></li>
+        <li><a href="../pt/terms" lang="pt" hreflang="pt">Português</a></li>
+        <li><a href="../it/terms" lang="it" hreflang="it">Italiano</a></li>
+        <li><a href="terms" lang="tr" hreflang="tr" aria-current="page">Türkçe</a></li>
+        <li><a href="../pl/terms" lang="pl" hreflang="pl">Polski</a></li>
+        <li><a href="../zh-hant/terms" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+      </ul>
+    </details>
+  </header>
+
+  <h1>Kullanım Koşulları</h1>
+  <p class="updated">Son güncelleme: 29 Eylül 2026</p>
+  <p class="translation-note">Bu, kolaylık sağlamak için yapılmış bir çeviridir. İngilizce sürümle arasında fark olursa İngilizce sürüm geçerlidir. <a href="../terms">İngilizce sürüm</a></p>
+
+  <h2>1. Sözleşme</h2>
+  <p>
+    Bu koşullar, seninle H.Collage’ın (“uygulama”) geliştiricisi NG Hive LLC arasındadır. Uygulamayı indirerek ya da kullanarak bu koşulları kabul etmiş olursun. Kabul etmiyorsan uygulamayı kullanma.
+  </p>
+
+  <h2>2. Lisansın</h2>
+  <p>
+    Uygulamayı, sahip olduğun ya da kontrol ettiğin cihazlarda, uygulamayı aldığın mağazanın (App Store veya Google Play) koşullarının izin verdiği ölçüde kullanman için kişisel, münhasır olmayan ve devredilemez bir lisans alırsın. Yasanın bu maddeden bağımsız olarak izin verdiği durumlar dışında uygulamayı satamaz, kiralayamaz, alt lisansını veremez, kaynak koda dönüştüremez ya da tersine mühendislik uygulayamazsın.
+  </p>
+
+  <h2>3. Deneme ve fiyat</h2>
+  <p>
+    Uygulama, ilk açtığın andan itibaren <strong>60 gün</strong> boyunca ücretsiz kullanılabilir. Bu sürenin ardından yeni kolajlar oluşturmak için <strong>$2.99 tutarında tek seferlik bir satın alma</strong> (veya yerel para birimindeki karşılığı) gerekir. Bu bir abonelik değildir: yenilenecek ya da iptal edilecek bir şey yoktur.
+  </p>
+  <p>
+    Satın alma işlemini, satın aldığın mağaza gerçekleştirir: Apple’ın App Store’u ya da Google Play. Faturalandırma soruları ve iadeler bizim tarafımızdan değil, o mağaza tarafından kendi koşullarına göre ele alınır. Bir satın almayı başka bir cihazda geri yüklemek için aynı Apple Kimliği ya da Google Hesabı kullanılır.
+  </p>
+
+  <h2>4. İçeriğin</h2>
+  <p>
+    Fotoğrafların ve yaptığın kolajlar sana aittir. Bunlar üzerinde hiçbir hak iddia etmeyiz ve bunları hiçbir zaman almayız. Bir kolaja koyduğun fotoğrafları kullanma hakkına sahip olmaktan sen sorumlusun.
+  </p>
+
+  <h2>5. Özel bölüm</h2>
+  <p>
+    Uygulama, senin belirlediğin bir sayı koduyla açılan, içinde bir web tarayıcısı ve kendi yapılandırdığın dosya sunucularına erişim bulunan isteğe bağlı bir özel bölüm içerir.
+  </p>
+  <div class="warn">
+    <p>
+      <strong>Ne olduğu ve ne olmadığı.</strong> Özel bölüm, gizlilik için bir kolaylıktır. Kilidi açık telefonunu eline alan biri gibi gelişigüzel bakanların içindekilere rastlamasını önlemek için tasarlanmıştır. Bir gizlilik garantisi <strong>değildir</strong> ve el konulmuş, kilidi açılmış ya da güvenliği ihlal edilmiş bir cihazın adli incelemesine dayanacak şekilde tasarlanmamıştır. İfşanın sonuçlarının ciddi olacağı durumlarda tek korumanın bu olmasına güvenme.
+    </p>
+    <p>
+      <strong>Kod kurtarılamaz.</strong> İçerik, kodundan türetilen bir anahtarla şifrelenir; kodun kendisi hiçbir yerde saklanmaz. Kodu unutursan içerik kalıcı olarak okunamaz: ne senin, ne bizim, ne de başka birinin tarafından.
+    </p>
+    <p>
+      <strong>Neye bağlanacağını sen seçersin.</strong> Özel bölümden erişilen sunucular ve web siteleri üçüncü taraflardır. Onları biz işletmeyiz, trafiği görmeyiz ve içeriklerinden, güvenliklerinden ya da erişilebilirliklerinden sorumluluk almayız.
+    </p>
+  </div>
+
+  <h2>6. Kabul edilebilir kullanım</h2>
+  <p>
+    Uygulamayı bulunduğun yerde yasalara uygun şekilde kullanmaktan sen sorumlusun. Uygulamayı başkalarının haklarını ihlal etmek ya da bulundurman yasa dışı olan materyalleri saklamak veya bunlara erişmek için kullanma.
+  </p>
+
+  <h2>7. Garanti verilmez</h2>
+  <p>
+    Uygulama, ticari elverişlilik, belirli bir amaca uygunluk ve hak ihlali olmaması dahil olmak üzere açık ya da örtülü hiçbir garanti verilmeksizin “olduğu gibi” ve “mevcut olduğu şekliyle” sunulur. Uygulamanın kesintisiz ya da hatasız çalışacağını veya verilerini koruyacağını garanti etmeyiz. Kaybetmeyi göze alamayacağın her şeyin kendi kopyalarını sakla.
+  </p>
+
+  <h2>8. Sorumluluğun sınırlandırılması</h2>
+  <p>
+    Yasanın izin verdiği ölçüde, uygulamadan doğan toplam sorumluluğumuz uygulama için ödediğin tutarla sınırlıdır. Veri kaybı, kâr kaybı ya da uygulamada saklanan veya uygulama aracılığıyla erişilen bilgilerin ifşa edilmesinin herhangi bir sonucu dahil olmak üzere dolaylı, arızi, özel ya da sonuç olarak ortaya çıkan zararlardan sorumlu değiliz.
+  </p>
+
+  <h2>9. Uygulama mağazaları</h2>
+  <p>Uygulamayı Apple’ın App Store’undan aldıysan:</p>
+  <ul>
+    <li>Bu koşullar Apple ile değil, seninle bizim aramızdadır. Apple, uygulamadan ya da içeriğinden sorumlu değildir.</li>
+    <li>Apple’ın uygulama için bakım ya da destek sağlama yükümlülüğü yoktur.</li>
+    <li>Uygulama geçerli herhangi bir garantiye uymazsa bunu Apple’a bildirebilirsin; Apple da satın alma bedelini iade edebilir. Yasanın izin verdiği azami ölçüde Apple’ın başka hiçbir garanti yükümlülüğü yoktur.</li>
+    <li>Ürün sorumluluğu, yasal veya düzenleyici gerekliliklere uyulmaması ya da tüketicinin korunmasına ilişkin talepler dahil olmak üzere, uygulamayla ilgili herhangi bir talebi ele almaktan Apple sorumlu değildir.</li>
+    <li>Apple ve bağlı şirketleri bu koşulların üçüncü taraf lehtarlarıdır ve bu koşulları sana karşı uygulatabilir.</li>
+  </ul>
+  <p>
+    Uygulamayı Google Play’den aldıysan, indirme ve satın alma işlemine Google Play Hizmet Şartları da uygulanır. Bu koşullar Google ile değil, seninle bizim aramızdadır ve Google, uygulamadan ya da içeriğinden sorumlu değildir.
+  </p>
+
+  <h2>10. Değişiklikler ve sona erme</h2>
+  <p>
+    Bu koşulları güncelleyebiliriz; güncel sürüm her zaman tarihiyle birlikte bu adreste bulunur. Bir değişiklikten sonra uygulamayı kullanmaya devam etmen, değişikliği kabul ettiğin anlamına gelir. Bu koşullara uymayı bırakırsan lisansın sona erer; uygulamayı silerek lisansını istediğin zaman sona erdirebilirsin.
+  </p>
+
+  <h2>11. Geçerli hukuk</h2>
+  <p>
+    Bu koşullar, kanunlar ihtilafı kuralları dikkate alınmaksızın Amerika Birleşik Devletleri’ndeki Florida Eyaleti yasalarına tabidir.
+  </p>
+
+  <h2>12. İletişim</h2>
+  <p><a href="mailto:contact@nghive.app">contact@nghive.app</a></p>
+
+  <footer>
+    <a href="./">H.Collage</a>
+    <a href="privacy">Gizlilik Politikası</a>
+    <a href="mailto:contact@nghive.app">İletişim</a>
+    <a href="https://nghive.app/" target="_blank" rel="noopener">NG Hive yapımı &#8599;</a>
+  </footer>
+
+</div>
+</body>
+</html>

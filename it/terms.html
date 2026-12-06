@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termini di utilizzo — H.Collage</title>
+<meta name="description" content="Le condizioni che accetti quando usi H.Collage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Azeret+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<style>
+  :root {
+    --sheet: #EFEEEA; --card: #FFFFFF; --edge: #D6D5CF;
+    --ink: #15181B; --ink-soft: #5E6167; --ink-faint: #8E9197;
+    --grease: #D33A2C; --reg: #0F7C8A; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --sheet: #121416; --card: #1C1F22; --edge: #2E3235;
+      --ink: #F0EFEB; --ink-soft: #A9ACB1; --ink-faint: #767A80;
+      --grease: #FF6B57; --reg: #45C2D0; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--sheet); color: var(--ink);
+    font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 0 56px; }
+  .masthead {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; padding-block: 22px 0;
+  }
+  .wordmark { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+  .wordmark span { color: var(--grease); }
+  .masthead { align-items: center; }
+  .masthead nav { display: flex; gap: 18px; font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .masthead a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; }
+  .masthead a:hover, .masthead a:focus-visible { color: var(--ink); border-bottom-color: var(--grease); }
+  h1 { font-size: clamp(30px, 5vw, 42px); letter-spacing: -0.03em; font-weight: 800; margin: 44px 0 8px; text-wrap: balance; }
+  .updated { font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 12px; color: var(--ink-faint); letter-spacing: 0.04em; margin: 0 0 30px; }
+  h2 { font-size: 21px; letter-spacing: -0.015em; margin: 34px 0 10px; }
+  p, li { color: var(--ink-soft); }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  strong { color: var(--ink); font-weight: 600; }
+  a { color: var(--ink); }
+  .warn {
+    background: var(--card); border: 1px solid var(--edge); border-left: 3px solid var(--reg);
+    border-radius: 4px; padding: 20px 22px; margin: 18px 0 24px;
+  }
+  .warn p:last-child { margin-bottom: 0; }
+  footer { border-top: 1px solid var(--edge); margin-top: 46px; padding-top: 22px;
+    font-family: 'Azeret Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--ink-faint);
+    display: flex; gap: 18px; flex-wrap: wrap; }
+  footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--edge); }
+</style>
+
+<link rel="canonical" href="https://collage.nghive.app/it/terms">
+<meta property="og:url" content="https://collage.nghive.app/it/terms">
+<meta property="og:title" content="Termini di utilizzo — H.Collage">
+<meta property="og:description" content="Le condizioni che accetti quando usi H.Collage.">
+<meta property="og:image" content="https://nghive.app/assets/header.jpg">
+<meta property="og:site_name" content="NG Hive">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://collage.nghive.app/terms">
+<link rel="alternate" hreflang="es" href="https://collage.nghive.app/es/terms">
+<link rel="alternate" hreflang="de" href="https://collage.nghive.app/de/terms">
+<link rel="alternate" hreflang="fr" href="https://collage.nghive.app/fr/terms">
+<link rel="alternate" hreflang="ru" href="https://collage.nghive.app/ru/terms">
+<link rel="alternate" hreflang="pt" href="https://collage.nghive.app/pt/terms">
+<link rel="alternate" hreflang="it" href="https://collage.nghive.app/it/terms">
+<link rel="alternate" hreflang="tr" href="https://collage.nghive.app/tr/terms">
+<link rel="alternate" hreflang="pl" href="https://collage.nghive.app/pl/terms">
+<link rel="alternate" hreflang="zh-Hant" href="https://collage.nghive.app/zh-hant/terms">
+<link rel="alternate" hreflang="x-default" href="https://collage.nghive.app/terms">
+<style>
+  .translation-note { font-size: 13px; line-height: 1.5; opacity: .8; margin: 10px 0 0; }
+  .translation-note a { font-weight: inherit; }
+  /* language picker */
+  .lang-pick { position: relative; flex: none; }
+  .lang-pick summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border: 1px solid var(--edge); border-radius: 999px;
+    font: 700 12px/1.2 inherit; letter-spacing: .06em; color: var(--ink);
+  }
+  .lang-pick summary::-webkit-details-marker { display: none; }
+  .lang-pick summary::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; }
+  .lang-pick summary:hover, .lang-pick[open] summary { border-color: var(--grease); }
+  .lang-pick ul {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+    margin: 0; padding: 6px; list-style: none; min-width: 150px;
+    background: var(--card); border: 1px solid var(--edge); border-radius: 4px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+  }
+  .lang-pick li { margin: 0; }
+  .lang-pick a {
+    display: block; padding: 7px 12px; border-radius: calc(4px - 4px);
+    color: var(--ink); text-decoration: none; border: 0; font-weight: 500; font-size: 14.5px; letter-spacing: 0; text-transform: none;
+  }
+  .lang-pick a:hover { background: color-mix(in srgb, var(--grease) 12%, transparent); }
+  .lang-pick a[aria-current] { color: var(--grease); font-weight: 700; }
+</style>
+<script src="../lang.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <a class="wordmark" href="./">H<span>.</span>Collage</a>
+    <nav>
+      <a href="./">Home</a>
+      <a href="privacy">Informativa sulla privacy</a>
+    </nav>
+    <details class="lang-pick">
+      <summary aria-label="Lingua">IT</summary>
+      <ul>
+        <li><a href="../terms" lang="en" hreflang="en">English</a></li>
+        <li><a href="../es/terms" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../de/terms" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="../fr/terms" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../ru/terms" lang="ru" hreflang="ru">Русский</a></li>
+        <li><a href="../pt/terms" lang="pt" hreflang="pt">Português</a></li>
+        <li><a href="terms" lang="it" hreflang="it" aria-current="page">Italiano</a></li>
+        <li><a href="../tr/terms" lang="tr" hreflang="tr">Türkçe</a></li>
+        <li><a href="../pl/terms" lang="pl" hreflang="pl">Polski</a></li>
+        <li><a href="../zh-hant/terms" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+      </ul>
+    </details>
+  </header>
+
+  <h1>Termini di utilizzo</h1>
+  <p class="updated">Ultimo aggiornamento: 29 settembre 2026</p>
+  <p class="translation-note">Questa è una traduzione per comodità. In caso di differenze prevale la versione inglese. <a href="../terms">Versione inglese</a></p>
+
+  <h2>1. Accordo</h2>
+  <p>
+    Questi termini sono stipulati tra te e NG Hive LLC, lo sviluppatore di H.Collage («l’app»). Scaricando o usando l’app li accetti. Se non li accetti, non usare l’app.
+  </p>
+
+  <h2>2. La tua licenza</h2>
+  <p>
+    Ricevi una licenza personale, non esclusiva e non trasferibile per usare l’app sui dispositivi che possiedi o controlli, nei limiti consentiti dai termini dello store da cui l’hai ottenuta (App Store o Google Play). Non puoi vendere, noleggiare, concedere in sublicenza, decompilare o decodificare l’app, salvo nei casi in cui la legge te lo consente indipendentemente da questa clausola.
+  </p>
+
+  <h2>3. Prova e prezzo</h2>
+  <p>
+    L’app si può usare gratuitamente per <strong>60 giorni</strong> dalla prima volta che la apri. Dopo, per creare nuovi collage serve un <strong>acquisto una tantum di $2.99</strong> (o l’equivalente nella tua valuta locale). Non è un abbonamento: non c’è nulla da rinnovare e nulla da disdire.
+  </p>
+  <p>
+    L’acquisto è gestito dallo store in cui l’hai effettuato, l’App Store di Apple o Google Play. Domande sulla fatturazione e rimborsi sono gestiti da quello store secondo i suoi termini, non da noi. Per ripristinare un acquisto su un altro dispositivo si usa lo stesso ID Apple o account Google.
+  </p>
+
+  <h2>4. I tuoi contenuti</h2>
+  <p>
+    Le tue foto e i collage che crei sono tuoi. Non rivendichiamo alcun diritto su di essi e non li riceviamo mai. Sei responsabile di avere il diritto di usare le foto che inserisci in un collage.
+  </p>
+
+  <h2>5. La sezione privata</h2>
+  <p>
+    L’app include una sezione privata facoltativa, che si apre con un codice numerico impostato da te e contiene un browser web e l’accesso a file server che configuri tu stesso.
+  </p>
+  <div class="warn">
+    <p>
+      <strong>Cosa è e cosa non è.</strong> La sezione privata è una comodità per la privacy. È pensata per evitare che chi guarda di sfuggita, come qualcuno che prende in mano il tuo telefono sbloccato, si imbatta in ciò che contiene. <strong>Non</strong> è una garanzia di segretezza e non è progettata per resistere all’analisi forense di un dispositivo sequestrato, sbloccato o compromesso. Non affidarti a essa come unica protezione quando le conseguenze di una divulgazione sarebbero gravi.
+    </p>
+    <p>
+      <strong>Il codice non si può recuperare.</strong> Il contenuto è cifrato con una chiave derivata dal tuo codice, che non viene mai salvato da nessuna parte. Se dimentichi il codice, il contenuto resta illeggibile per sempre: per te, per noi, per chiunque.
+    </p>
+    <p>
+      <strong>Sei tu a scegliere a cosa si collega.</strong> I server e i siti web raggiunti dalla sezione privata sono terze parti. Non li gestiamo, non vediamo il traffico e non siamo responsabili del loro contenuto, della loro sicurezza o della loro disponibilità.
+    </p>
+  </div>
+
+  <h2>6. Uso consentito</h2>
+  <p>
+    Sei responsabile di usare l’app in modo lecito nel luogo in cui ti trovi. Non usarla per violare i diritti altrui né per conservare o consultare materiale che per te è illegale possedere.
+  </p>
+
+  <h2>7. Nessuna garanzia</h2>
+  <p>
+    L’app è fornita «così com’è» e «come disponibile», senza garanzie di alcun tipo, esplicite o implicite, incluse quelle di commerciabilità, idoneità a uno scopo particolare e non violazione. Non garantiamo che l’app funzioni senza interruzioni o senza errori, né che conservi i tuoi dati. Tieni copie personali di tutto ciò che non puoi permetterti di perdere.
+  </p>
+
+  <h2>8. Limitazione di responsabilità</h2>
+  <p>
+    Nella misura consentita dalla legge, la nostra responsabilità complessiva derivante dall’app è limitata all’importo che hai pagato per essa. Non siamo responsabili di danni indiretti, incidentali, speciali o consequenziali, inclusi la perdita di dati, il mancato guadagno o qualsiasi conseguenza della divulgazione di informazioni conservate nell’app o consultate tramite essa.
+  </p>
+
+  <h2>9. Gli store di app</h2>
+  <p>Se hai ottenuto l’app dall’App Store di Apple:</p>
+  <ul>
+    <li>Questi termini sono stipulati tra te e noi, non con Apple. Apple non è responsabile dell’app né del suo contenuto.</li>
+    <li>Apple non ha alcun obbligo di fornire manutenzione o assistenza per l’app.</li>
+    <li>Se l’app non è conforme a una garanzia applicabile, puoi informarne Apple, che potrà rimborsarti il prezzo d’acquisto; nella misura massima consentita dalla legge, Apple non ha altri obblighi di garanzia.</li>
+    <li>Apple non è responsabile di gestire alcun reclamo relativo all’app, inclusi reclami per responsabilità da prodotto, mancata conformità a requisiti legali o normativi o tutela dei consumatori.</li>
+    <li>Apple e le sue società controllate sono terzi beneficiari di questi termini e possono farli valere nei tuoi confronti.</li>
+  </ul>
+  <p>
+    Se hai ottenuto l’app da Google Play, al download e all’acquisto si applicano anche i Termini di servizio di Google Play. Questi termini sono stipulati tra te e noi, non con Google, e Google non è responsabile dell’app né del suo contenuto.
+  </p>
+
+  <h2>10. Modifiche e cessazione</h2>
+  <p>
+    Possiamo aggiornare questi termini; la versione attuale si trova sempre a questo indirizzo, con la sua data. Se continui a usare l’app dopo una modifica, la accetti. La tua licenza termina se smetti di rispettare questi termini; puoi porvi fine in qualsiasi momento eliminando l’app.
+  </p>
+
+  <h2>11. Legge applicabile</h2>
+  <p>
+    Questi termini sono regolati dalle leggi dello Stato della Florida, Stati Uniti, senza riguardo alle sue norme sui conflitti di legge.
+  </p>
+
+  <h2>12. Contatti</h2>
+  <p><a href="mailto:contact@nghive.app">contact@nghive.app</a></p>
+
+  <footer>
+    <a href="./">H.Collage</a>
+    <a href="privacy">Informativa sulla privacy</a>
+    <a href="mailto:contact@nghive.app">Contatti</a>
+    <a href="https://nghive.app/" target="_blank" rel="noopener">Creato da NG Hive &#8599;</a>
+  </footer>
+
+</div>
+</body>
+</html>
